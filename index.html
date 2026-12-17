@@ -480,7 +480,8 @@ function dlItem(d){
   var st = dlState(d.d);
   var cls = st.past ? 'past' : st.hot ? 'hot' : st.warm ? 'warm' : '';
   var tag = st.past ? '지남' : st.today ? 'D-DAY' : 'D-'+st.n;
-  return '<span class="dl '+cls+'"><b>'+dlLabel(d.t)+' '+esc(d.label.replace(/\s*(마감|제출)$/,''))+'</b>'+dstr(d.d).slice(5)+'<span class="dd">'+tag+'</span></span>';
+  var name = d.label.replace(/\s*(마감|제출|접수)$/,'');
+  return '<span class="dl '+cls+'"><b>'+esc(name)+'</b>'+dstr(d.d).slice(5)+'<span class="dd">'+tag+'</span></span>';
 }
 
 function evCard(e){
