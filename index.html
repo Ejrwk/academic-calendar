@@ -20,12 +20,16 @@
 --bg:#0b1220;--surface:#101a2b;--surface-2:#16233a;--line:#22314a;--line-2:#2e405c;
 --ink:#e8eef6;--ink-2:#b9c6d8;--muted:#8fa0b6;--faint:#6b7d94;
 --coral:#f87171;--coral-soft:rgba(248,113,113,.14);--amber:#fbbf24;--amber-soft:rgba(251,191,36,.13);
+--f-cv:#e295a7;--f-met:#e0a071;--f-pub:#ab95d4;--f-policy:#8fa9c4;--f-info:#8fb3bd;
+--f-env:#7fa8d4;--f-nursing:#a3c092;--f-equity:#b79bc9;--f-life:#c7a97c;
 --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px -22px rgba(0,0,0,.9)}}
 :root[data-theme="dark"]{color-scheme:dark;
 --navy:#dbe6f4;--navy-2:#c3d4e8;--teal:#2dd4bf;--teal-2:#5eead4;--teal-soft:rgba(45,212,191,.12);--on-navy:#0b1220;
 --bg:#0b1220;--surface:#101a2b;--surface-2:#16233a;--line:#22314a;--line-2:#2e405c;
 --ink:#e8eef6;--ink-2:#b9c6d8;--muted:#8fa0b6;--faint:#6b7d94;
 --coral:#f87171;--coral-soft:rgba(248,113,113,.14);--amber:#fbbf24;--amber-soft:rgba(251,191,36,.13);
+--f-cv:#e295a7;--f-met:#e0a071;--f-pub:#ab95d4;--f-policy:#8fa9c4;--f-info:#8fb3bd;
+--f-env:#7fa8d4;--f-nursing:#a3c092;--f-equity:#b79bc9;--f-life:#c7a97c;
 --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px -22px rgba(0,0,0,.9)}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Pretendard,Inter,"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
@@ -97,7 +101,7 @@ select{padding:7px 8px;border:1px solid var(--line);border-radius:9px;background
 .cal .wd{background:var(--surface-2);text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding:6px 0}
 .cal .wd.sun{color:var(--coral)}
 .cell{background:var(--surface);min-height:94px;padding:4px 4px 5px;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:left;min-width:0}
-.cell.blank{background:var(--surface-2);opacity:.4}
+.cell.blank{background:var(--surface)}
 .cell.has{cursor:pointer}
 .cell.has:hover{background:var(--surface-2)}
 .cell.sel{background:var(--teal-soft);box-shadow:inset 0 0 0 2px var(--teal)}
@@ -110,7 +114,7 @@ select{padding:7px 8px;border:1px solid var(--line);border-radius:9px;background
 .dlmark{margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-size:9.5px;font-weight:800;color:var(--coral)}
 .dlmark i{width:5px;height:5px;border-radius:50%;background:var(--coral);display:inline-block}
 .chips{display:flex;flex-direction:column;gap:2px;min-width:0}
-.chip{display:block;font-size:9.5px;line-height:1.3;font-weight:700;padding:2px 4px 2px 5px;border-radius:4px;border-left:2.5px solid var(--teal);background:var(--surface-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink);cursor:pointer}
+.chip{display:block;font-size:9.5px;line-height:1.3;font-weight:700;padding:2px 4px 2px 5px;border-radius:4px;border-left:2.5px solid var(--c,var(--teal));background:var(--surface-2);background:color-mix(in srgb,var(--c,var(--teal)) 15%,var(--surface));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink);cursor:pointer}
 .chip:hover{background:var(--line)}
 .cell.sel .chip,.cell.today .chip{background:var(--surface)}
 .chip.cont{color:var(--ink-2)}
@@ -294,7 +298,7 @@ select{padding:7px 8px;border:1px solid var(--line);border-radius:9px;background
           <option value="reg">등록 접수 중</option>
           <option value="pending">마감 공고 전</option>
         </select>
-        <select id="sort" aria-label="정렬"><option value="deadline">마감 임박순</option><option value="start">개최일순</option></select>
+        <select id="sort" aria-label="정렬"><option value="deadline">마감 임박순</option><option value="start" selected>개최일순</option></select>
         <button class="toggle" id="favonly" type="button" aria-pressed="false"><svg class="ico sm" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>관심만</button>
       </div>
     </div>
@@ -417,7 +421,7 @@ function clashesFor(id){
 }
 
 /* ---------- state ---------- */
-var state = { view:'cal', month:'', day:null, sel:null, q:'', loc:'', nat:'', field:'', status:'', sort:'deadline', favOnly:false };
+var state = { view:'cal', month:'', day:null, sel:null, q:'', loc:'', nat:'', field:'', status:'', sort:'start', favOnly:false };
 var $ = function(s){ return document.querySelector(s); };
 
 function filtered(){
@@ -507,12 +511,13 @@ function renderCal(){
     var dow = new Date(ms(ds)).getUTCDay();
     var isToday = ds===TODAY, isSel = ds===state.day;
     var chips = evs.slice(0,3).map(function(e){
-      return '<span class="chip'+(e.start!==ds?' cont':'')+'" data-ev="'+e.id+'" role="button" tabindex="0" style="border-left-color:var(--f-'+e.s.field+')" title="'+esc(e.shortLabel+' · '+e.title+' · '+e.s.name)+'">'+esc(e.shortLabel)+'</span>';
+      return '<span class="chip'+(e.start!==ds?' cont':'')+'" data-ev="'+e.id+'" role="button" tabindex="0" style="--c:var(--f-'+e.s.field+')" title="'+esc(e.shortLabel+' · '+e.title+' · '+e.s.name)+'">'+esc(e.shortLabel)+'</span>';
     }).join('');
     var extra = evs.length>3 ? '<span class="morex">+'+(evs.length-3)+'</span>' : '';
     var mark = dls.length ? '<span class="dlmark" title="'+esc(dls.map(function(x){ return x.dl.label+' · '+x.e.s.name; }).join(' / '))+'"><i></i>'+(dls.length>1?dls.length:'')+'</span>' : '';
-    html += '<div class="cell'+(evs.length?' has':'')+(isToday?' today':'')+(isSel?' sel':'')+(dow===0?' sun':'')+'" data-day="'+ds+'"'
-      + (evs.length?' role="button" tabindex="0"':'')
+    var hasAny = !!(evs.length || dls.length);
+    html += '<div class="cell'+(hasAny?' has':'')+(isToday?' today':'')+(isSel?' sel':'')+(dow===0?' sun':'')+'" data-day="'+ds+'"'
+      + (hasAny?' role="button" tabindex="0"':'')
       + ' aria-label="'+m+'월 '+d+'일 '+WD[dow]+(evs.length?' 일정 '+evs.length+'개':'')+(dls.length?' 마감 '+dls.length+'건':'')+'">'
       + '<span class="dnum"><b>'+d+'</b>'+(isToday?'<em>오늘</em>':'')+mark+'</span>'
       + (evs.length ? '<div class="chips">'+chips+extra+'</div>' : '')
