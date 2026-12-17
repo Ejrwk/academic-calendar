@@ -2,320 +2,758 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 보건·심혈관 학술대회 캘린더 (국내 13 · 해외 12)</title>
-<style>html,body{margin:0;min-height:100%;background:#f4f7f7}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 보건·심혈관 학술대회 캘린더 (국내 28 · 해외 12)</title>
+<meta name="description" content="2027년 국내·해외 보건·심혈관 학술대회 일정과 초록·등록 마감을 월간 달력과 상세 카드로 확인하세요.">
+<style>
+:root{color-scheme:light;
+--bg:#f2f1ea;--surface:#ffffff;--surface-2:#f8f7f1;--line:#e2e1d6;--line-strong:#d2d1c3;
+--ink:#14211e;--ink-2:#41504c;--muted:#78837f;
+--accent:#0b6b5c;--accent-2:#0e584d;--accent-soft:#e3f0ec;--accent-line:#badbd2;
+--clay:#a9551c;--clay-soft:#fbeadb;--clay-line:#ecd0b3;
+--kr:#1f5f94;--kr-soft:#e4eef9;--intl:#96463f;--intl-soft:#fbe9e7;
+--shadow:0 1px 2px rgba(20,33,30,.05),0 10px 28px -20px rgba(20,33,30,.35);
+--radius:14px}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+--bg:#0b1110;--surface:#131d1b;--surface-2:#0f1817;--line:#243330;--line-strong:#31453f;
+--ink:#eaf1ee;--ink-2:#b7c4c0;--muted:#8b9895;
+--accent:#4cc9b4;--accent-2:#8ae3d2;--accent-soft:rgba(76,201,180,.13);--accent-line:rgba(76,201,180,.32);
+--clay:#e6a374;--clay-soft:rgba(230,163,116,.14);--clay-line:rgba(230,163,116,.3);
+--kr:#7cb2e6;--kr-soft:rgba(124,178,230,.14);--intl:#e29a92;--intl-soft:rgba(226,154,146,.14);
+--shadow:0 1px 2px rgba(0,0,0,.45),0 12px 32px -20px rgba(0,0,0,.9)}}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px calc(44px + env(safe-area-inset-bottom))}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.5px;font-size:16px}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+@media (prefers-color-scheme:dark){.mark{color:#08201c}}
+.brand small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.views{display:flex;gap:2px;margin-left:auto;background:var(--surface-2);padding:3px;border-radius:11px;border:1px solid var(--line)}
+.views button{padding:7px 13px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.views button[aria-selected=true]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.today-chip{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap}
+/* hero */
+.hero{padding:26px 0 16px}
+.hero h1{margin:0 0 6px;font-size:27px;line-height:1.22;letter-spacing:-1.1px;font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:13px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:16px 0 18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.stat span{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-.1px}
+.stat b{display:block;font-size:25px;line-height:1.15;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-1px;color:var(--accent)}
+.stat small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.stat.hot b{color:var(--clay)}
+/* warn */
+.warnbar{display:flex;gap:10px;align-items:flex-start;background:var(--clay-soft);border:1px solid var(--clay-line);border-radius:12px;padding:11px 13px;margin-bottom:14px;font-size:12.5px;color:var(--clay)}
+.warnbar b{font-weight:800}
+.warnbar ul{margin:4px 0 0;padding-left:16px}
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tools{padding:12px;display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.search{flex:1 1 190px;min-width:0;padding:9px 11px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface)}
+select{padding:9px 8px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);max-width:100%;font-size:12.5px}
+.toggle{border:1px solid var(--line-strong);border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--surface);white-space:nowrap}
+.toggle[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-2)}
+.countline{padding:8px 14px;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--surface)}
+/* month group */
+.mhead{display:flex;align-items:center;gap:9px;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);font-weight:800;font-size:13px;color:var(--ink-2);letter-spacing:-.2px}
+.mhead em{font-style:normal;font-variant-numeric:tabular-nums}
+.mhead i{font-style:normal;font-weight:600;color:var(--muted);font-size:11px}
+.mhead .rule{flex:1;height:1px;background:var(--line)}
+/* event card */
+.ev{padding:14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.ev:last-child{border-bottom:0}
+.ev.is-fav{background:linear-gradient(90deg,var(--accent-soft),transparent 60%)}
+.ev-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.ev-date{font-size:11.5px;font-weight:800;color:var(--accent-2);font-variant-numeric:tabular-nums;background:var(--accent-soft);border-radius:7px;padding:3px 8px;white-space:nowrap}
+.ev-badges{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;padding:2.5px 7px;border-radius:6px;white-space:nowrap}
+.tag.kr{background:var(--kr-soft);color:var(--kr)}
+.tag.intl{background:var(--intl-soft);color:var(--intl)}
+.tag.kind{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.tag.f{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.dday{margin-left:auto;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dday.soon{background:var(--clay-soft);color:var(--clay)}
+.ev h3{margin:0;font-size:16px;line-height:1.35;letter-spacing:-.4px;font-weight:800;overflow-wrap:anywhere}
+.ev .soc{font-size:12px;color:var(--ink-2)}
+.ev .meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.dls{display:flex;gap:6px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border:1px dashed var(--line-strong);border-radius:8px;padding:4px 8px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.dl b{font-weight:800;font-size:10.5px;letter-spacing:-.1px;color:var(--muted)}
+.dl i{font-style:normal;font-weight:800;color:var(--accent)}
+.dl.open{border-color:var(--accent-line);background:var(--accent-soft)}
+.dl.open i{color:var(--accent-2)}
+.dl.near{border-color:var(--clay-line);background:var(--clay-soft);color:var(--clay)}
+.dl.near b,.dl.near i{color:var(--clay)}
+.dl.past{opacity:.55}
+.dl.past i{color:var(--muted)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line-strong);border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:700;background:var(--surface);color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn:hover{border-color:var(--accent-line);color:var(--accent-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-2);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#08201c}}
+.btn.starred{background:var(--clay-soft);border-color:var(--clay-line);color:var(--clay)}
+.warnbadge{font-size:11px;font-weight:800;color:var(--clay);background:var(--clay-soft);border:1px solid var(--clay-line);border-radius:7px;padding:3px 8px}
+.empty{padding:46px 16px;text-align:center;color:var(--muted);font-size:13px}
+/* side */
+.side{display:grid;gap:12px;position:sticky;top:64px}
+.sidecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.sidecard h2{margin:0 0 10px;font-size:12.5px;letter-spacing:-.2px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.nextbig{background:var(--accent);color:#fff;border-radius:12px;padding:14px;margin:-2px -2px 12px}
+@media (prefers-color-scheme:dark){.nextbig{color:#08201c}}
+.nextbig .k{font-size:11px;font-weight:700;opacity:.85}
+.nextbig b{display:block;font-size:30px;line-height:1.05;margin:4px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-1.5px}
+.nextbig p{margin:2px 0 0;font-size:12px;opacity:.92;overflow-wrap:anywhere}
+.dlrow{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:12px}
+.dlrow:first-of-type{border-top:0}
+.dlrow .when{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent-2);white-space:nowrap;font-size:11.5px}
+.dlrow .what{min-width:0;color:var(--ink-2);overflow-wrap:anywhere}
+.dlrow .d{margin-left:auto;font-weight:800;font-size:11px;color:var(--clay);white-space:nowrap}
+.side .hint{font-size:11.5px;color:var(--muted);line-height:1.6}
+/* calendar */
+.calhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.calhead h2{margin:0;font-size:15px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.calhead .sp{flex:1}
+.callegend{display:flex;gap:9px;flex-wrap:wrap;padding:9px 14px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}
+.callegend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--line);gap:1px}
+.cal .wd{background:var(--surface-2);text-align:center;font-size:10.5px;font-weight:800;color:var(--muted);padding:6px 0}
+.cal .wd.sun{color:var(--intl)}
+.cell{background:var(--surface);min-height:98px;padding:4px 4px 3px;display:flex;flex-direction:column;gap:3px;text-align:left;align-items:stretch;border-radius:0}
+.cell.blank{background:var(--surface-2)}
+.cell.has:hover{background:var(--accent-soft)}
+.cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.dnum{font-size:11px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;align-items:center;gap:2px}
+.dnum em{font-style:normal;font-size:9.5px;color:var(--clay);font-weight:800}
+.chips{display:flex;flex-direction:column;gap:2px;min-width:0}
+.chip{font-size:9.5px;line-height:1.3;font-weight:700;padding:2px 4px;border-radius:4px;background:var(--accent-soft);color:var(--accent-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chip.cv{background:var(--kr-soft);color:var(--kr)}
+.chip.met{background:var(--clay-soft);color:var(--clay)}
+.chip.pub{background:var(--accent-soft);color:var(--accent-2)}
+.chip.policy{background:var(--intl-soft);color:var(--intl)}
+.chip.info{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.chip.env{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.chip.nursing,.chip.equity,.chip.life{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+/* societies */
+.soc-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.socgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.soccard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:7px}
+.soccard h3{margin:0;font-size:14.5px;letter-spacing:-.3px;overflow-wrap:anywhere}
+.soccard .dom{font-size:11.5px;color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+.soccard p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.55}
+.soccard .row{display:flex;gap:4px;flex-wrap:wrap}
+.soccard .foot{margin-top:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.soccard .foot .btn{font-size:11.5px;padding:5px 9px}
+.watch{font-size:10.5px;font-weight:700;color:var(--accent-2);background:var(--accent-soft);border-radius:6px;padding:2.5px 7px}
+.pending{color:var(--clay);background:var(--clay-soft)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,18,.5);padding:0}
+@media(min-width:700px){.modal{align-items:center;padding:24px}}
+.sheet{background:var(--surface);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{border-radius:16px;padding-bottom:18px;max-height:86vh}}
+.sheet-head{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;gap:10px;align-items:flex-start;z-index:2}
+.sheet-head h2{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.5px;overflow-wrap:anywhere}
+.sheet-head .x{margin-left:auto;border:1px solid var(--line-strong);border-radius:9px;width:32px;height:32px;display:grid;place-items:center;font-size:15px;color:var(--ink-2);flex:none}
+.sheet-body{padding:14px 16px 4px}
+.dl-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.dl-list li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;padding:7px 9px;border-radius:8px;background:var(--surface-2);overflow-wrap:anywhere}
+.dl-list li b{font-weight:800;font-size:11px;color:var(--muted);white-space:nowrap}
+.dl-list li .dt{font-variant-numeric:tabular-nums;font-weight:700}
+.dl-list li .dd{margin-left:auto;font-weight:800;font-size:11px;color:var(--accent-2);white-space:nowrap}
+.dl-list li.past{opacity:.6}
+.dl-list li.past .dd{color:var(--muted)}
+.kv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:5px 9px;font-size:12.5px;margin:0 0 12px}
+.kv dt{color:var(--muted);font-weight:700;font-size:11.5px}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.note{font-size:12px;color:var(--ink-2);background:var(--surface-2);border-left:3px solid var(--accent-line);border-radius:0 8px 8px 0;padding:9px 11px;margin:12px 0;line-height:1.6}
+.chk{display:grid;gap:5px;margin:6px 0 12px}
+.chk label{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px}
+.chk input{width:17px;height:17px;accent-color:var(--accent)}
+.chk label.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-2);text-decoration:line-through}
+.sheet-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dayrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.dayrow:first-child{border-top:0}
+.dayrow .t{font-size:11px;font-weight:800;color:var(--accent-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dayrow .n{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.dayrow .s{font-size:11.5px;color:var(--muted)}
+/* footnote */
+.footnote{font-size:11.5px;color:var(--muted);line-height:1.75;margin:16px 2px 0}
+.prompts{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.prompts a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-2);border-radius:10px;padding:9px 13px;font-size:12.5px;font-weight:700;text-decoration:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;grid-row:2;grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .stat{padding:9px 10px}.stat b{font-size:21px}.stat span{font-size:10px}.stat small{display:none}
+ .hero{padding:18px 0 10px}.hero h1{font-size:22px}
+ .cell{min-height:64px;padding:3px 3px 2px}
+ .chips{display:none}.dots{display:flex}
+ .dnum{font-size:10px}
+ .cal .wd{font-size:9.5px;padding:5px 0}
+ .side{grid-template-columns:1fr}
+ .ev h3{font-size:15px}
+ .top-in{padding:9px 14px;gap:8px}
+ .views button{padding:6px 10px;font-size:12px}
+ .today-chip{display:none}
+}
+@media(max-width:420px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ev-date{font-size:11px}
+}
+</style>
 </head>
 <body>
-<div id="hc27">
-<style>
-#hc27{color-scheme:light;font:14px/1.5 "Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;color:#173237;background:#f4f7f7;min-height:600px;isolation:isolate}
-#hc27 *{box-sizing:border-box}#hc27 [hidden]{display:none!important}#hc27 button,#hc27 input,#hc27 select{font:inherit}#hc27 button,#hc27 a{touch-action:manipulation}#hc27 a{color:inherit;text-decoration:none}#hc27 button{cursor:pointer}
-#hc27 button:focus-visible,#hc27 a:focus-visible,#hc27 input:focus-visible,#hc27 select:focus-visible{outline:3px solid #58a9a3;outline-offset:2px}
-#hc27 .top{background:#fff;border-bottom:1px solid #dce7e7;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-#hc27 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.6px;font-size:17px}
-#hc27 .logo{height:36px;width:36px;background:#146d6a;color:#fff;display:grid;place-items:center;border-radius:11px;font-size:24px}
-#hc27 .brand small{display:block;font-size:10px;color:#738789;letter-spacing:1.15px;font-weight:600}
-#hc27 .tabs{display:flex;gap:4px;flex-wrap:wrap}
-#hc27 .tab{border:0;background:transparent;color:#63777b;padding:9px 13px;border-radius:8px;font-weight:700}
-#hc27 .tab[aria-selected=true]{background:#e3f2ef;color:#146d6a}
-#hc27 main{max-width:1200px;margin:auto;padding:25px 28px 32px}
-#hc27 .hero{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-#hc27 h1{font-size:29px;letter-spacing:-1.1px;line-height:1.3;margin:0 0 6px;color:#14383c;font-weight:800}
-#hc27 h2{font-size:17px;margin:0;letter-spacing:-.4px}
-#hc27 .muted{color:#6d8083}#hc27 .small{font-size:12px}
-#hc27 .date-note{font-size:12px;color:#607477;padding:7px 10px;border:1px solid #dce7e7;border-radius:8px;background:#fff}
-#hc27 .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
-#hc27 .stat{padding:15px 17px;background:#fff;border:1px solid #dce6e6;border-radius:12px}
-#hc27 .stat span{color:#687d80;font-size:12px;font-weight:600}
-#hc27 .stat strong{display:block;font-size:28px;line-height:1.1;margin:8px 0 3px;font-variant-numeric:tabular-nums;color:#136a67}
-#hc27 .stat small{font-size:11px;color:#687d80}
-#hc27 .layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:start}
-#hc27 .panel{background:#fff;border:1px solid #dce6e6;border-radius:13px;overflow:hidden}
-#hc27 .panel-head{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#hc27 .control{padding:0 16px 14px;display:flex;gap:8px;flex-wrap:wrap}
-#hc27 .search{flex:1;min-width:170px;padding:10px 12px;border:1px solid #d2e1df;border-radius:8px;background:white;color:#173237}
-#hc27 select{padding:10px;border:1px solid #d2e1df;border-radius:8px;color:#173237;background:#fff;max-width:100%}
-#hc27 .btn{border:1px solid #ccdcdc;border-radius:8px;background:#fff;color:#285258;padding:8px 11px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
-#hc27 .btn:hover{background:#eaf5f3}
-#hc27 .btn.primary{background:#146d6a;border-color:#146d6a;color:white}
-#hc27 .btn[aria-pressed=true]{background:#fff2d6;border-color:#ebc779;color:#8b5709}
-#hc27 .btn:disabled{opacity:.45;cursor:not-allowed}
-#hc27 .statusline{padding:9px 16px;background:#f8fbfa;border-top:1px solid #e6eeee;color:#5d7475;font-size:12px}
-#hc27 .month{padding:11px 16px;background:#edf4f3;color:#28585b;font-weight:800;display:flex;align-items:center;gap:8px;border-block:1px solid #e3eceb}
-#hc27 .month small{font-size:11px;font-weight:500;color:#69817f}
-#hc27 .event{padding:15px 16px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:13px;border-bottom:1px solid #e9efee}
-#hc27 .event:last-child{border-bottom:0}
-#hc27 .event-date{background:#f1f6f6;border-radius:9px;height:62px;text-align:center;padding:7px 2px;color:#28595a;font-variant-numeric:tabular-nums}
-#hc27 .event-date strong{display:block;font-size:21px;line-height:1.2;letter-spacing:-1px}
-#hc27 .event-date span{font-size:11px;color:#647d7f}
-#hc27 .event-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
-#hc27 .event h3{font-size:16px;line-height:1.4;margin:5px 0 3px;font-weight:800;overflow-wrap:anywhere;letter-spacing:-.3px}
-#hc27 .org{font-size:12px;color:#607577}
-#hc27 .badge{display:inline-block;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;line-height:1.5}
-#hc27 .cv{background:#e5f3f0;color:#196f68}
-#hc27 .met{background:#f7ede1;color:#986025}
-#hc27 .occ{background:#eaeef9;color:#4d609a}
-#hc27 .pub{background:#ede8f8;color:#76599b}
-#hc27 .kr{background:#e2f0ff;color:#1f5f94}
-#hc27 .intl{background:#fdeaea;color:#96504a}
-#hc27 .tags{display:flex;gap:4px;flex-wrap:wrap}
-#hc27 .dday{color:#146d6a;background:#e9f4f1;font-size:11px;padding:3px 7px;border-radius:6px;font-weight:800;white-space:nowrap}
-#hc27 .dday.soon{background:#fff2d6;color:#8b5709}
-#hc27 .details{display:flex;flex-wrap:wrap;gap:4px 13px;color:#607577;font-size:12px;margin:6px 0 9px}
-#hc27 .deadlines{display:flex;gap:6px 13px;flex-wrap:wrap;font-size:11px;color:#72807f;padding:8px 0;border-top:1px dashed #e1e9e8}
-#hc27 .deadlines b{font-weight:700;color:#85704c}
-#hc27 .deadlines b.open{color:#0d6b4f}
-#hc27 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-#hc27 .side{display:grid;gap:12px}
-#hc27 .side-box{padding:16px}
-#hc27 .next{border-radius:12px;padding:17px;background:#145652;color:#fff;overflow-wrap:anywhere}
-#hc27 .next .label{font-size:12px;color:#c2e3dc;font-weight:600}
-#hc27 .next strong{font-size:29px;display:block;margin:7px 0 4px;line-height:1.1}
-#hc27 .next h3{font-size:16px;line-height:1.4;margin:9px 0 4px}
-#hc27 .next p{font-size:12px;color:#d1ebe6;margin:3px 0}
-#hc27 .monthgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
-#hc27 .m{padding:9px 4px;text-align:center;border:1px solid #e1e9e8;background:#fff;color:#34585a;border-radius:7px;font-size:12px}
-#hc27 .m b{display:block;font-size:15px;color:#1b706b}
-#hc27 .m[aria-pressed=true]{background:#146d6a;color:#fff;border-color:#146d6a}
-#hc27 .m[aria-pressed=true] b{color:white}
-#hc27 .m:disabled{color:#a4b2b3;background:#f7f9f9}
-#hc27 .m:disabled b{color:#a4b2b3}
-#hc27 .notice{color:#607577;background:#edf4f3;padding:12px 14px;border-radius:9px;font-size:12px;margin-top:14px;line-height:1.7}
-#hc27 .empty{padding:50px 16px;text-align:center;color:#708487}
-#hc27 .collect-summary{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
-#hc27 .collect-summary span{background:#fff;border:1px solid #dce6e6;padding:8px 12px;border-radius:8px;color:#385d60;font-weight:700;font-size:12px}
-#hc27 .sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#hc27 .source{padding:15px;overflow-wrap:anywhere}
-#hc27 .source-head{display:flex;justify-content:space-between;align-items:flex-start;gap:7px;flex-wrap:wrap}
-#hc27 .source h3{font-size:15px;margin:0;letter-spacing:-.3px}
-#hc27 .source a.domain{color:#19766f;font-size:12px;display:block;margin:4px 0 11px;text-decoration:underline}
-#hc27 .source dl{margin:10px 0 0;font-size:12px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:7px}
-#hc27 .source dt{color:#718487}#hc27 .source dd{margin:0;color:#345457}
-#hc27 .registered{background:#e3f2ed;color:#1b715d}
-#hc27 .pending{background:#f4eee2;color:#946a2b}
-#hc27 .footer{border-top:1px solid #dce6e6;color:#718585;padding:14px 28px;font-size:11px}
-#hc27 .source .btn{margin-top:12px}
-@media(max-width:900px){#hc27 .summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:780px){#hc27 main{padding:20px 14px}#hc27 .top{padding:13px 14px}#hc27 .layout{grid-template-columns:1fr}#hc27 .side{grid-row:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#hc27 .monthgrid{grid-template-columns:repeat(6,minmax(0,1fr))}#hc27 .side-box{padding:12px}#hc27 h1{font-size:24px}#hc27 .event{grid-template-columns:52px minmax(0,1fr);padding:13px 12px;gap:9px}#hc27 .panel-head{padding:13px 12px}#hc27 .control{padding:0 12px 12px}}
-@media(max-width:500px){#hc27 .side,#hc27 .sources{grid-template-columns:1fr}#hc27 .summary{gap:6px}#hc27 .stat{padding:10px 8px}#hc27 .stat strong{font-size:22px}#hc27 .stat small{font-size:10px}#hc27 .stat span{font-size:11px}#hc27 .event h3{font-size:15px}#hc27 .search{min-width:100%}#hc27 .footer{padding:12px 14px}}
-</style>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true">▦</span><div>보건학술 캘린더<small>HEALTH CONFERENCE CALENDAR 2027</small></div></div>
-  <nav class="tabs" aria-label="메뉴">
-    <button class="tab" type="button" data-tab="timeline" aria-selected="true">학술대회 일정</button>
-    <button class="tab" type="button" data-tab="sources" aria-selected="false">학회 수집 현황</button>
-  </nav>
+  <div class="top-in">
+    <div class="brand"><span class="mark" aria-hidden="true">▦</span><div>보건학술 캘린더<small>CONFERENCE CALENDAR 2027</small></div></div>
+    <span class="today-chip" id="todaychip"></span>
+    <nav class="views" role="tablist" aria-label="보기 전환">
+      <button type="button" role="tab" data-view="list" aria-selected="true">일정</button>
+      <button type="button" role="tab" data-view="cal" aria-selected="false">달력</button>
+      <button type="button" role="tab" data-view="soc" aria-selected="false">학회</button>
+    </nav>
+  </div>
 </header>
-<main>
-<section id="hc-timeline">
-  <div class="hero">
-    <div>
+
+<main class="wrap">
+  <!-- ===== 일정 ===== -->
+  <section id="v-list">
+    <div class="hero">
       <h1>2027 학술대회 캘린더</h1>
-      <div class="muted">국내 13곳 · 해외 12곳 / 2026년 12월 17일 공식 사이트 확인 기준</div>
+      <p>국내 28곳 · 해외 12곳 / 정식 학술대회 30건 · 2026년 12월 17일 공식 사이트 확인 기준</p>
     </div>
-    <span class="date-note" id="hc-today"></span>
-  </div>
-  <div class="summary">
-    <div class="stat"><span>등록된 학술대회</span><strong id="hc-total">0</strong><small>2026년 말 ~ 2027년 일정</small></div>
-    <div class="stat"><span>대상 학회</span><strong>25</strong><small>국내 13 · 해외 12</small></div>
-    <div class="stat"><span>마감이 남은 일정</span><strong id="hc-open">0</strong><small>초록·등록 마감 기준</small></div>
-    <div class="stat"><span>즐겨찾기</span><strong id="hc-favcount">0</strong><small>내 관심 학술대회</small></div>
-  </div>
-  <div class="layout">
-    <section class="panel">
-      <div class="panel-head"><h2>학술대회 타임라인</h2><button class="btn primary" id="hc-export" type="button">↓ 표시 일정 .ics</button></div>
-      <div class="control">
-        <input class="search" id="hc-search" type="search" placeholder="학회명 · 행사명 · 장소 검색" aria-label="학술대회 검색">
-        <select id="hc-region" aria-label="지역 필터"><option value="">국내 + 해외</option><option value="kr">국내</option><option value="intl">해외</option></select>
-        <select id="hc-field" aria-label="분야 필터"><option value="">전체 분야</option><option value="cv">심혈관</option><option value="met">대사·당뇨</option><option value="occ">산업·직업보건</option><option value="pub">보건·예방의학</option></select>
-        <button class="btn" id="hc-favonly" aria-pressed="false" type="button">☆ 관심 일정만</button>
-      </div>
-      <div class="statusline" id="hc-results" aria-live="polite"></div>
-      <div id="hc-events"></div>
-    </section>
-    <aside class="side">
-      <div class="next" id="hc-next"></div>
-      <section class="panel side-box">
-        <h2>월별 일정</h2>
-        <div class="small muted">월을 선택해 타임라인 필터링</div>
-        <div class="monthgrid" id="hc-months"></div>
-        <button type="button" class="btn" id="hc-allmonths" style="margin-top:10px;width:100%">전체 월 보기</button>
+    <div class="stats" id="stats"></div>
+    <div class="warnbar" id="warnbar" hidden></div>
+    <div class="layout">
+      <section class="panel">
+        <div class="tools">
+          <input class="search" id="q" type="search" placeholder="학회 · 행사 · 장소 검색" aria-label="검색">
+          <select id="loc" aria-label="개최 지역"><option value="">개최 지역 전체</option><option value="kr">국내 개최</option><option value="intl">해외 개최</option></select>
+          <select id="nat" aria-label="학회 성격"><option value="">학회 성격 전체</option><option value="kr">국내학회</option><option value="intl">국제학회</option></select>
+          <select id="field" aria-label="분야"></select>
+          <select id="sort" aria-label="정렬"><option value="deadline">마감 임박순</option><option value="start">개최일순</option></select>
+          <button class="toggle" id="absonly" type="button" aria-pressed="false">초록 접수 중</button>
+          <button class="toggle" id="favonly" type="button" aria-pressed="false">★ 관심만</button>
+        </div>
+        <div class="countline" id="countline"></div>
+        <div id="list"></div>
       </section>
-    </aside>
-  </div>
-  <div class="notice">
-    공식 학회·학술대회 사이트에서 확인된 일정만 표시합니다. 아직 공고되지 않은 항목은 <b>미게시 / 공고 전</b>으로 두고 추정하지 않았습니다.
-    초록·등록 마감이 <b style="color:#0d6b4f">초록색</b>이면 아직 지나지 않은 마감입니다. 최신 변경은 각 학회 공식 홈페이지를 확인해 주세요.
-  </div>
-</section>
-<section id="hc-sources" hidden>
-  <div class="hero">
-    <div><h1>학회 수집 현황</h1><div class="muted">2027년 공고 상태 · 공식 사이트 접근 방식 · 대상 25곳</div></div>
-    <span class="date-note">2026.12.17 확인</span>
-  </div>
-  <div class="collect-summary" id="hc-collect-summary"></div>
-  <div class="sources" id="hc-sourcegrid"></div>
-  <div class="notice">2027년 공고 전인 학회는 공식 사이트만 등록해 두고, 공고가 올라오면 일정이 추가됩니다. KSCP는 공식 사이트가 포트 459로 서비스되어 일반 HTTP 수집기로는 접속되지 않습니다(브라우저 열람만 가능).</div>
-</section>
+      <aside class="side">
+        <div class="sidecard" id="nextcard"></div>
+        <div class="sidecard" id="favcard"></div>
+      </aside>
+    </div>
+    <p class="footnote">
+      공식 학회·학술대회 사이트에서 확인된 일정만 담았습니다. 아직 공고되지 않은 항목은 <b>미게시</b>로 두고 추정하지 않았습니다.
+      초록·등록 마감이 <b>색으로 강조</b>되면 아직 지나지 않은 마감입니다. 최신 변경은 각 학회 공식 페이지에서 확인해 주세요.
+    </p>
+    
+  </section>
+
+  <!-- ===== 달력 ===== -->
+  <section id="v-cal" hidden>
+    <div class="hero"><h1>월간 달력</h1><p>날짜를 누르면 그날 일정이, 일정을 누르면 상세가 열립니다.</p></div>
+    <div class="panel">
+      <div class="calhead">
+        <button class="btn" id="calprev" type="button" aria-label="이전 달">←</button>
+        <h2 id="calmonth"></h2>
+        <button class="btn" id="calnext" type="button" aria-label="다음 달">→</button>
+        <span class="sp"></span>
+        <button class="btn" id="caltoday" type="button">이번 달</button>
+      </div>
+      <div class="callegend" id="callegend"></div>
+      <div class="cal" id="cal"></div>
+    </div>
+    <p class="footnote">막대 색은 분야입니다. 여러 날에 걸친 학술대회는 기간 내 모든 날짜에 표시됩니다.</p>
+  </section>
+
+  <!-- ===== 학회 ===== -->
+  <section id="v-soc" hidden>
+    <div class="hero"><h1>학회 현황</h1><p id="socsub"></p></div>
+    <div class="soc-tools" id="soctools"></div>
+    <div class="socgrid" id="socgrid"></div>
+    <p class="footnote">2027년 공고 전인 학회는 공식 사이트만 등록해 두었고, 공고가 올라오면 일정이 추가됩니다. <b>자동 확인</b> 표시가 있는 학회는 새 공지를 매일 자동으로 확인합니다.</p>
+  </section>
 </main>
-<footer class="footer">2027 국내·해외 학술대회 · 데이터 출처: 각 학회·학술대회 공식 사이트 (2026-12-17 확인)</footer>
-<script>
-(function(){
-const root=document.getElementById('hc27'),$=s=>root.querySelector(s);
 
-/* ---------- 학회 (25곳) ---------- */
-const orgs=[
-  // 국내 13
-  ['htn','대한고혈압학회','koreanhypertension.org','cv','kr','HTML 파싱 (브라우저 UA 필요)','연도 파라미터 ?year=2027','https://koreanhypertension.org/symposium/symposium?year=2027'],
-  ['lipid','한국지질·동맥경화학회','lipid.or.kr','cv','kr','HTML 파싱','ksola.or.kr은 인증서 불일치 → lipid.or.kr 사용','https://lipid.or.kr/conferences_journals/schedule_list.php?year=2027'],
-  ['heart','대한심장학회','circulation.or.kr','cv','kr','HTML 파싱','홈에 연도별 일정이 텍스트로 게시','https://www.circulation.or.kr/index.php'],
-  ['diab','대한당뇨병학회','diabetes.or.kr','met','kr','HTML 파싱','연간일정 게시판(bbs/?code=schedule)','https://www.diabetes.or.kr/bbs/?code=schedule'],
-  ['ind','한국산업보건학회','kiha.kr','occ','kr','HTML 파싱 (저빈도)','robots에 AI봇 차단·Crawl-delay 290','https://www.kiha.kr/main/meet_regular_gongi.htm?tbn=event'],
-  ['prev','대한예방의학회','prevmed.or.kr','pub','kr','게시판 파싱 (본문 이미지)','상세 본문이 이미지 포스터 → OCR 필요','https://prevmed.or.kr/board_conference_event01/list.php?tn=board_conference_event01&G_state=Y'],
-  ['epi','한국역학회','ksepi.org','pub','kr','소식게시판 파싱','학술대회 안내 페이지는 비어 있고 게시판에 공고','http://ksepi.org/web/lay1/bbs/S1T298C326/A/10/list.do'],
-  ['stat','한국보건정보통계학회','koshis.or.kr','pub','kr','HTML 파싱','학술행사·사전등록 페이지가 정적 HTML','https://www.koshis.or.kr/workshop/'],
-  ['edu','한국보건교육건강증진학회','khep.or.kr','pub','kr','JSON API (article.json)','브라우저 UA 없으면 403','https://khep.or.kr/board/eventinfo'],
-  ['occ','대한직업환경의학회','ksoem.or.kr','occ','kr','공지사항 파싱','학술대회 전용 페이지는 2019년 상태','https://ksoem.or.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/'],
-  ['kscp','대한심뇌혈관질환예방학회','koreascp.or.kr','cv','kr','브라우저 열람만 가능 (포트 459)','일반 포트로는 접속 불가, 일정 페이지는 연도 select','https://koreascp.or.kr:459/02_symposium/symposium06.htm'],
-  ['kshf','대한심부전학회','kshf.or.kr','cv','kr','HTML 파싱','학술행사 페이지에 2027년 일정이 먼저 게시됨','https://www.kshf.or.kr/confer/r_confer_012.php'],
-  ['kpha','대한보건협회','kpha.or.kr','pub','kr','공지사항 파싱','www 없이 접속하면 502, www.kpha.or.kr 사용','http://www.kpha.or.kr/board/list.php?p_mid=1&p_mbs=01-01-01'],
-  // 해외 12
-  ['jea','일본역학회 (JEA)','jeaweb.jp','pub','intl','HTML 파싱','학술총회 사이트는 confit.atlas.jp','https://jeaweb.jp/activities/annual_meetings/'],
-  ['epiintl','AHA EPI|Lifestyle','professional.heart.org','cv','intl','HTML 파싱','Key Dates 표가 페이지에 있음','https://professional.heart.org/en/meetings/epi-lifestyle'],
-  ['acc','미국심장학회 (ACC)','accscientificsession.acc.org','cv','intl','HTML 파싱','ACC.27은 WCC와 통합 개최','https://accscientificsession.acc.org/'],
-  ['escprev','ESC Preventive Cardiology','escardio.org','cv','intl','HTML 파싱','등록·초록 페이지 분리','https://www.escardio.org/events/congresses/esc-preventive-cardiology/'],
-  ['apsc','아시아태평양심장학회 (APSC)','apsccongress.com','cv','intl','HTML 파싱','JCS 2027과 공동 개최','https://www.apsccongress.com/'],
-  ['esh','유럽고혈압학회 (ESH)','eshannualmeetings.eu','cv','intl','HTML 파싱','Key Dates가 학술대회 사이트에 있음','https://eshannualmeetings.eu/'],
-  ['apcms','APCMS (심장대사증후군)','apcmscongress.com','met','intl','HTML 파싱','주관 KSCMS, 서울 개최','https://www.apcmscongress.com/html/'],
-  ['jscdp','일본순환기병예방학회 (JSCDP)','jacd.info','cv','intl','HTML 파싱','학술집회 사이트는 대행사 도메인','https://www.jacd.info/'],
-  ['esc','유럽심장학회 (ESC)','escardio.org','cv','intl','HTML 파싱','초록 규정 페이지에 Key Dates','https://www.escardio.org/events/congresses/esc-congress/'],
-  ['ahah','AHA Hypertension','professional.heart.org','cv','intl','HTML 파싱','Hypertension Scientific Sessions','https://professional.heart.org/en/meetings/hypertension'],
-  ['ahas','AHA Scientific Sessions','professional.heart.org','cv','intl','HTML 파싱','2027년은 100주년·보스턴','https://professional.heart.org/en/meetings/scientific-sessions'],
-  ['qicc','QICC (중국 저장성)','qiccmd.com','cv','intl','HTML 파싱','2027년 사이트 미개설','https://www.qiccmd.com/']
-].map(([id,name,domain,field,region,method,note,url])=>({id,name,domain,field,region,method,note,url}));
-
-/* ---------- 일정 ---------- */
-const events=[
-  ['dawas51','lipid','제51회 DAWAS 웨비나','2026-12-17','2026-12-17','온라인','해당 없음','온라인 진행'],
-  ['ksh-winter','htn','2027 Winter School (제5회)','2027-01-02','2027-01-03','서울, 코트야드 메리어트 보타닉 파크','미게시','미게시'],
-  ['kshf-winter','kshf','2027 동계 심포지엄','2027-01-30','2027-01-30','그랜드 워커힐 서울 B1 그랜드홀','해당 없음','2027-01-24'],
-  ['jea37','jea','제37회 일본역학회 학술총회','2027-02-03','2027-02-05','도쿄, 쇤바흐·사보','2026-09-30 (종료)','2027-03-29'],
-  ['kshf-dh','kshf','제6회 디지털헬스 심포지엄','2027-02-13','2027-02-13','백범김구기념관 컨벤션홀','해당 없음','2027-02-05'],
-  ['kiha-winter','ind','2027년 동계학술대회','2027-02-24','2027-02-26','경주 화백컨벤션센터(HICO)','미게시','미게시'],
-  ['epi27','epiintl','EPI|Lifestyle Scientific Sessions 2027','2027-03-01','2027-03-04','보스턴, Westin Boston Seaport','2026-10-14 (종료)','Advance 2027-01-18'],
-  ['apsc27','apsc','APSC 2027 (with JCS 2027)','2027-03-26','2027-03-28','요코하마, PACIFICO Yokohama','2026-11-15 (종료)','Regular 2027-02-14'],
-  ['kscp-spring','kscp','2027 춘계학술대회','2027-03-27','2027-03-27','그랜드인터컨티넨탈 파르나스 서울','미게시','미게시'],
-  ['sola27','lipid','SoLA 2027 춘계학술대회','2027-04-02','2027-04-03','경주 화백컨벤션센터(HICO)','미게시','미게시'],
-  ['acc27','acc','ACC.27 Together With WCC','2027-04-10','2027-04-12','휴스턴, George R. Brown Convention Center','2026-10-08 (종료)','Advance 2027-02-24'],
-  ['escprev27','escprev','ESC Preventive Cardiology 2027','2027-04-15','2027-04-17','리스본, Centro de Congressos de Lisboa','2026-11-19 (종료) · LB 2027-01-19','Early 2027-02-16'],
-  ['ksc-spring','heart','2027 춘계심혈관통합학술대회','2027-04-16','2027-04-17','부산 벡스코','미게시','미게시'],
-  ['apcms27','apcms','제10회 APCMS 2027','2027-04-23','2027-04-24','서울 콘래드 호텔','2026-12-31','Early 2027-03-05'],
-  ['htn-spring','htn','제65회 춘계학술대회','2027-05-21','2027-05-22','대구 엑스코','미게시','미게시'],
-  ['kda-spring','diab','제40차 춘계학술대회','2027-05-27','2027-05-29','제주신화월드 랜딩 컨벤션센터','미게시','미게시'],
-  ['esh27','esh','제36회 ESH 학술대회','2027-06-10','2027-06-13','바젤, 스위스','2027-01-10','Late-breaker 2027-02-22'],
-  ['kshf-summer','kshf','2027 하계심포지엄','2027-06-26','2027-06-26','파크하얏트 부산 2층','미게시','미게시'],
-  ['jscdp63','jscdp','제63회 일본순환기병예방학회 학술집회','2027-07-10','2027-07-11','아오모리, 링크스테이션홀 아오모리','2027-02-22 12:00','미게시'],
-  ['esc27','esc','ESC Congress 2027','2027-08-27','2027-08-30','밀라노, 이탈리아','2027-03-01 12:00 CET','Early 2027-05-31'],
-  ['aha-htn27','ahah','AHA Hypertension Scientific Sessions 2027','2027-09-08','2027-09-12','보스턴, Sheraton Boston','미게시','미게시'],
-  ['icola27','lipid','ICoLA 2027 국제학술대회','2027-09-09','2027-09-11','콘래드 서울','미게시','미게시'],
-  ['ksc-fall','heart','2027 추계학술대회','2027-10-14','2027-10-16','그랜드 워커힐 서울','미게시','미게시'],
-  ['icdm27','diab','17th ICDM & AASD','2027-10-28','2027-10-30','서울 코엑스','미게시','미게시'],
-  ['htn-fall','htn','제67회 추계학술대회 (Hypertension Seoul)','2027-11-04','2027-11-06','서울 콘래드 호텔','미게시','미게시'],
-  ['aha-ss27','ahas','AHA Scientific Sessions 2027','2027-11-05','2027-11-08','보스턴, Thomas M. Menino Convention Center','미게시','미게시'],
-  ['hfs27','kshf','Heart Failure Seoul 2027','2027-11-18','2027-11-21','그랜드인터컨티넨탈 서울 파르나스 5F 그랜드볼룸','미게시','미게시'],
-  ['imcvp27','kscp','IMCVP 2027 국제학술대회','2027-11-26','2027-11-26','그랜드인터컨티넨탈 파르나스 서울','미게시','미게시']
-].map(([id,oid,title,start,end,place,abstract,registration])=>({id,org:orgs.find(o=>o.id===oid),title,start,end,place,abstract,registration}))
- .sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
-
-const names={cv:'심혈관',met:'대사·당뇨',occ:'산업·직업보건',pub:'보건·예방의학'};
-const regs={kr:'국내',intl:'해외'};
-
-const key='health-conference-2027-favs';let fav=new Set();
-try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))fav=new Set(data.filter(id=>events.some(e=>e.id===id)))}catch{}
-let month=0,only=false,visible=[];
-
-const today=()=>{let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(t=>parts.find(p=>p.type===t).value).join('-')};
-const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
-const dday=e=>{let d=diff(e.start,today());return d>0?'D-'+d:d===0?'D-Day':diff(e.end,today())>=0?'진행 중':'종료'};
-const dateText=s=>s.slice(0,4)+'.'+Number(s.slice(5,7))+'.'+Number(s.slice(8,10));
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* 마감 문자열 안의 날짜가 아직 미래면 'open' 클래스 */
-function isOpen(txt){const m=String(txt||'').match(/(20\d\d)-(\d\d)-(\d\d)/g);if(!m)return false;return m.some(d=>d>=today());
-}
-function dl(label,txt){
-  const raw=String(txt||'미게시');
-  const open=isOpen(raw);
-  return '<span>'+label+' <b'+(open?' class="open"':'')+'>'+esc(raw)+(open?' ●':'')+'</b></span>';
-}
-function render(){
-  $('#hc-today').textContent='오늘 · '+dateText(today())+' (KST)';
-  $('#hc-total').textContent=events.length;
-  $('#hc-favcount').textContent=fav.size;
-  $('#hc-open').textContent=events.filter(e=>isOpen(e.abstract)||isOpen(e.registration)).length;
-  const q=$('#hc-search').value.trim().toLowerCase(),field=$('#hc-field').value,region=$('#hc-region').value;
-  visible=events.filter(e=>(!month||+e.start.slice(5,7)===month)&&(!field||e.org.field===field)&&(!region||e.org.region===region)&&(!only||fav.has(e.id))&&[e.title,e.org.name,e.place,names[e.org.field],regs[e.org.region],e.start,e.end,e.abstract,e.registration].join(' ').toLowerCase().includes(q));
-  $('#hc-results').textContent=(month?month+'월 · ':'전체 월 · ')+visible.length+'건'+(region?' · '+regs[region]:'')+(only?' · 즐겨찾기':'');
-  $('#hc-export').disabled=!visible.length;
-  let last='';
-  $('#hc-events').innerHTML=visible.length?visible.map(e=>{
-    let m=+e.start.slice(5,7), head=m!==last?'<div class="month">'+m+'월 <small>'+visible.filter(x=>+x.start.slice(5,7)===m).length+'건</small></div>':'';
-    last=m;
-    const dd=dday(e), soon=dd.indexOf('D-')===0&&+dd.slice(2)<=30;
-    const useICS=e.start.slice(0,4)==='2027';
-    return head+'<article class="event"><div class="event-date"><span>'+m+'월</span><strong>'+Number(e.start.slice(8,10))+'</strong><span>~ '+Number(e.end.slice(8,10))+'일</span></div><div>'
-      +'<div class="event-top"><div class="tags"><span class="badge '+e.org.region+'">'+regs[e.org.region]+'</span><span class="badge '+e.org.field+'">'+names[e.org.field]+'</span></div><span class="dday'+(soon?' soon':'')+'">'+dd+'</span></div>'
-      +'<h3>'+esc(e.title)+'</h3><div class="org">'+esc(e.org.name)+'</div>'
-      +'<div class="details"><span>▦ '+dateText(e.start)+' – '+dateText(e.end)+'</span><span>⌖ '+esc(e.place||'장소 TBA')+'</span></div>'
-      +'<div class="deadlines">'+dl('초록 마감',e.abstract)+dl('사전등록 마감',e.registration)+'</div>'
-      +'<div class="actions"><button type="button" class="btn" data-fav="'+e.id+'" aria-pressed="'+fav.has(e.id)+'">'+(fav.has(e.id)?'★ 저장됨':'☆ 즐겨찾기')+'</button>'
-      +(useICS?'<button type="button" class="btn" data-ics="'+e.id+'">↓ .ics</button>':'')
-      +'<a class="btn" href="'+e.org.url+'">공식 페이지 ↗</a></div></div></article>';
-  }).join(''):'<div class="empty">조건에 맞는 일정이 없습니다.<br>검색어 또는 필터를 변경해 보세요.</div>';
-
-  const next=events.find(e=>e.end>=today());
-  $('#hc-next').innerHTML=next?'<div class="label">가장 가까운 학술대회</div><strong>'+dday(next)+'</strong><h3>'+esc(next.title)+'</h3><p>'+esc(next.org.name)+'</p><p>'+dateText(next.start)+' – '+dateText(next.end)+'</p><p>'+esc(next.place||'')+'</p>':'<div class="label">등록 일정 종료</div><h3>예정된 일정이 없습니다.</h3>';
-
-  const months=[...new Set(events.map(e=>+e.start.slice(5,7)))].sort((a,b)=>a-b);
-  $('#hc-months').innerHTML=Array.from({length:12},(_,i)=>{let m=i+1,n=events.filter(e=>+e.start.slice(5,7)===m).length;return '<button type="button" class="m" data-month="'+m+'" aria-pressed="'+(month===m)+'" '+(!n?'disabled':'')+'>'+m+'월<b>'+n+'</b></button>'}).join('');
-  $('#hc-favonly').setAttribute('aria-pressed',only);
-}
-
-function renderSources(){
-  const krS=orgs.filter(o=>o.region==='kr'), inS=orgs.filter(o=>o.region==='intl');
-  const withEv=orgs.filter(o=>events.some(e=>e.org.id===o.id)).length;
-  $('#hc-collect-summary').innerHTML='<span>대상 학회 '+orgs.length+'곳 (국내 '+krS.length+' · 해외 '+inS.length+')</span><span>2027년 일정 등록 '+withEv+'곳</span><span>2027년 공고 전 '+orgs.filter(o=>!events.some(e=>e.org.id===o.id)).length+'곳</span><span>2026.12.17 확인</span>';
-  const card=o=>{const list=events.filter(e=>e.org.id===o.id);const n=list.length;
-    const status=n?'일정 등록 '+n+'건':'2027 공고 전';
-    const dl='<dl><dt>지역</dt><dd>'+regs[o.region]+'</dd><dt>분야</dt><dd>'+names[o.field]+'</dd><dt>수집 방식</dt><dd>'+esc(o.method)+'</dd><dt>유의 사항</dt><dd>'+esc(o.note)+'</dd><dt>다음 일정</dt><dd>'+(n?esc(dateText(list[0].start)+' '+list[0].title):'미게시')+'</dd></dl>';
-    return '<article class="panel source"><div class="source-head"><h3>'+esc(o.name)+'</h3><span class="badge '+(n?'registered':'pending')+'">'+status+'</span></div><a class="domain" href="'+o.url+'">'+esc(o.domain)+' ↗</a><div class="tags"><span class="badge '+o.region+'">'+regs[o.region]+'</span><span class="badge '+o.field+'">'+names[o.field]+'</span></div>'+dl+'<a class="btn" href="'+o.url+'">공식 사이트 열기 ↗</a></article>'};
-  $('#hc-sourcegrid').innerHTML=krS.map(card).join('')+inS.map(card).join('');
-}
-
-function icsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
-function fold(line){let out='',len=0;const enc=new TextEncoder();for(const ch of line){let n=enc.encode(ch).length;if(len+n>75){out+='\r\n ';len=1}out+=ch;len+=n}return out}
-function makeICS(list){const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Health Conference Calendar//2027//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
-  list.forEach(e=>{let end=new Date(Date.parse(e.end)+86400000).toISOString().slice(0,10).replace(/-/g,'');
-    lines.push('BEGIN:VEVENT','UID:'+e.id+'@health-conference-calendar','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+e.start.replace(/-/g,''),'DTEND;VALUE=DATE:'+end,'SUMMARY:'+icsEscape(e.org.name+' '+e.title),'LOCATION:'+icsEscape(e.place||'TBA'),'DESCRIPTION:'+icsEscape('초록 마감: '+(e.abstract||'미게시')+'\n사전등록 마감: '+(e.registration||'미게시')),'URL:'+e.org.url,'END:VEVENT')});
-  lines.push('END:VCALENDAR');return lines.map(fold).join('\r\n')+'\r\n'}
-
-function download(list,name){if(!list.length)return;let blob=new Blob([makeICS(list)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;root.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-
-root.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b||!root.contains(b))return;
-  if(b.dataset.tab){root.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#hc-timeline').hidden=b.dataset.tab!=='timeline';$('#hc-sources').hidden=b.dataset.tab!=='sources'}
-  else if(b.dataset.fav){let id=b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);try{localStorage.setItem(key,JSON.stringify([...fav]))}catch{}render();root.querySelector('[data-fav="'+id+'"]')?.focus()}
-  else if(b.dataset.ics){download(events.filter(e=>e.id===b.dataset.ics),b.dataset.ics+'-2027.ics')}
-  else if(b.dataset.month){month=month===+b.dataset.month?0:+b.dataset.month;render();root.querySelector('[data-month="'+b.dataset.month+'"]')?.focus()}
-  else if(b.id==='hc-allmonths'){month=0;render()}
-  else if(b.id==='hc-favonly'){only=!only;render()}
-  else if(b.id==='hc-export'){download(visible,'health-conferences-2027.ics')}});
-
-$('#hc-search').addEventListener('input',render);
-$('#hc-field').addEventListener('change',render);
-$('#hc-region').addEventListener('change',render);
-renderSources();render();
-})();
-</script>
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modaltitle">
+    <div class="sheet-head"><h2 id="modaltitle"></h2><button class="x" id="modalx" type="button" aria-label="닫기">✕</button></div>
+    <div class="sheet-body" id="modalbody"></div>
+  </div>
 </div>
+
+<script>
+const DATA = {"checked":"2026-12-17","fields":[["cv","심혈관"],["met","대사·비만"],["pub","예방·역학"],["policy","보건정책·경제"],["info","보건정보·의료질"],["env","환경·직업보건"],["nursing","보건간호"],["equity","건강형평성·보건사회"],["life","노년·영양·지역보건"]],"soc":[{"id":"htn","name":"대한고혈압학회","field":"cv","nat":"kr","domain":"koreanhypertension.org","home":"https://koreanhypertension.org/symposium/symposium?year=2027","watch":true,"note":"춘계 5/21~22 대구 엑스코 · 추계 11/4~6 콘래드 서울"},{"id":"lipid","name":"한국지질·동맥경화학회","field":"cv","nat":"kr","domain":"lipid.or.kr","home":"https://lipid.or.kr/conferences_journals/schedule_list.php?year=2027","watch":true,"note":"SoLA 2027 4/2~3 경주 HICO · ICoLA 2027 9/9~11 서울"},{"id":"heart","name":"대한심장학회","field":"cv","nat":"kr","domain":"circulation.or.kr","home":"https://www.circulation.or.kr/index.php","watch":true,"note":"춘계심혈관통합 4/16~17 부산 벡스코 · 추계 10/14~16 그랜드 워커힐"},{"id":"diab","name":"대한당뇨병학회","field":"met","nat":"kr","domain":"diabetes.or.kr","home":"https://www.diabetes.or.kr/bbs/?code=schedule","watch":true,"note":"춘계 5/27~29 제주신화월드 · ICDM 10/28~30 코엑스"},{"id":"ind","name":"한국산업보건학회","field":"env","nat":"kr","domain":"kiha.kr","home":"https://www.kiha.kr/main/meet_regular_gongi.htm?tbn=event","watch":true,"note":"동계학술대회 2/24~26 경주 HICO"},{"id":"prev","name":"대한예방의학회","field":"pub","nat":"kr","domain":"prevmed.or.kr","home":"https://prevmed.or.kr/board_conference_event01/list.php?tn=board_conference_event01&G_state=Y","watch":true,"note":"2027년 공고 전 — 공고가 올라오면 일정이 추가됩니다"},{"id":"epi","name":"한국역학회","field":"pub","nat":"kr","domain":"ksepi.org","home":"https://ksepi.org/web/lay1/bbs/S1T298C326/A/10/list.do","watch":true,"note":"2027년 공고 전 — 소식 게시판에 학술대회 공지"},{"id":"stat","name":"한국보건정보통계학회","field":"pub","nat":"kr","domain":"koshis.or.kr","home":"https://www.koshis.or.kr/workshop/","watch":true,"note":"2027년 공고 전"},{"id":"edu","name":"한국보건교육건강증진학회","field":"pub","nat":"kr","domain":"khep.or.kr","home":"https://khep.or.kr/board/eventinfo","watch":true,"note":"2027년 공고 전"},{"id":"occ","name":"대한직업환경의학회","field":"env","nat":"kr","domain":"ksoem.or.kr","home":"https://ksoem.or.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/","watch":true,"note":"2027년 공고 전 — 공지사항에 학술대회 안내"},{"id":"kscp","name":"대한심뇌혈관질환예방학회","field":"cv","nat":"kr","domain":"koreascp.or.kr","home":"https://koreascp.or.kr:459/02_symposium/symposium06.htm","watch":false,"note":"춘계 3/27 · IMCVP 11/26 (사이트가 비표준 포트로 운영)"},{"id":"kshf","name":"대한심부전학회","field":"cv","nat":"kr","domain":"kshf.or.kr","home":"https://www.kshf.or.kr/confer/r_confer_012.php","watch":true,"note":"2027년 4건 게시 — 동계·디지털헬스·하계 심포지엄, Heart Failure Seoul"},{"id":"kpha","name":"대한보건협회","field":"pub","nat":"kr","domain":"kpha.or.kr","home":"http://www.kpha.or.kr/board/list.php?p_mid=1&p_mbs=01-01-01","watch":false,"note":"2027년 공고 전 — 보건학종합학술대회는 매년 5월(2026년 5/28~29)"},{"id":"kosso","name":"대한비만학회","field":"met","nat":"kr","domain":"kosso.or.kr","home":"https://www.kosso.or.kr/event/calendar.html","watch":true,"note":"춘계 3/12~13 그랜드 워커힐 · ICOMES 9/2~4 콘래드 서울"},{"id":"khea","name":"한국보건경제·정책학회","field":"policy","nat":"kr","domain":"healthecon.or.kr","home":"https://www.healthecon.or.kr/conferences/%EC%97%B0%EA%B0%84-%ED%96%89%EC%82%AC-%EC%9D%BC%EC%A0%95","watch":true,"note":"경제학 공동학술대회 2/3~4 고려대 — 춘계·추계는 공고 전"},{"id":"kosmi","name":"대한의료정보학회","field":"info","nat":"kr","domain":"kosmi.org","home":"https://www.kosmi.org/content/event/schedule_list.php","watch":true,"note":"NEJM AI Summit 2027 Seoul 주관 — 자체 춘계·추계는 공고 전"},{"id":"kshpa","name":"한국보건행정학회","field":"policy","nat":"kr","domain":"kshpa.org","home":"https://kshpa.org/conf","watch":true,"note":"2027년 공고 전 — 2026년 전기 5/29 · 후기 11/5~6"},{"id":"kseh","name":"한국환경보건학회","field":"env","nat":"kr","domain":"kseh.org","home":"https://www.kseh.org/html/?pmode=event","watch":true,"note":"2027년 공고 전 — 2026년 봄 5/27~29 제주 · 가을 11/11~13 강릉"},{"id":"ksphn","name":"한국보건간호학회","field":"nursing","nat":"kr","domain":"ksphn.or.kr","home":"https://ksphn.or.kr/","watch":false,"note":"2027년 공고 전 — 2026년 춘계 4월 · 추계 12/18 온라인"},{"id":"khe","name":"한국건강형평성학회","field":"equity","nat":"kr","domain":"healthequity.kr","home":"https://healthequity.kr/65","watch":false,"note":"2027년 공고 전 — 2026년 봄 5/22 고려대 · 가을 사회정책연합 공동"},{"id":"ksrnt","name":"대한금연학회","field":"pub","nat":"kr","domain":"ksrnt.org","home":"http://www.ksrnt.org/","watch":false,"note":"2027년 공고 전 — 2026년 춘계 6/26 · 추계 12/2"},{"id":"kachn","name":"한국지역사회간호학회","field":"nursing","nat":"kr","domain":"kchn.or.kr","home":"https://kchn.or.kr/new2/sub2/2_1.php","watch":true,"note":"2027년 공고 전 — 2026년 하계연합 6/24 · 동계 12/11"},{"id":"koseht","name":"환경독성보건학회","field":"env","nat":"kr","domain":"koseht.org","home":"https://koseht.org/board/event","watch":false,"note":"2027년 공고 전 — 2026년 추계 10/28~30 통영"},{"id":"kahms","name":"한국보건사회학회","field":"equity","nat":"kr","domain":"kahms.re.kr","home":"http://www.kahms.re.kr/html/","watch":false,"note":"2027년 공고 전 — 춘계는 대한보건협회 학술대회와 공동(2026년 5/29)"},{"id":"kgs","name":"한국노년학회","field":"life","nat":"kr","domain":"tkgs.or.kr","home":"https://tkgs.or.kr/homepage/custom/conference","watch":false,"note":"2027년 공고 전 — 2026년 전기 5/29 · 후기 10/23"},{"id":"kscn","name":"대한지역사회영양학회","field":"life","nat":"kr","domain":"koscom.or.kr","home":"https://koscom.or.kr/main/","watch":false,"note":"2027년 공고 전 — 2026년 춘계 심포지엄 5/22 · 추계 11/6"},{"id":"kosqua","name":"한국의료질향상학회","field":"info","nat":"kr","domain":"kosqua.net","home":"https://kosqua.net/index.php?hCode=LIBRARY_INTRO&Lm_Idx=2","watch":true,"note":"2027년 공고 전 — 2026년 봄 6/24 코엑스 · 가을 12/10~11 제주"},{"id":"comhealth","name":"한국농촌의학·지역보건학회","field":"life","nat":"kr","domain":"comhealth.or.kr","home":"http://www.comhealth.or.kr","watch":false,"note":"2027년 확인 불가 — 공식 사이트 접속 장애(2026년 후기 11/26 영남대)"},{"id":"jea","name":"일본역학회 (JEA)","field":"pub","nat":"intl","domain":"jeaweb.jp","home":"https://jeaweb.jp/activities/annual_meetings/","watch":false,"note":"제37회 학술총회 2/3~5 도쿄"},{"id":"epiintl","name":"AHA EPI|Lifestyle","field":"cv","nat":"intl","domain":"professional.heart.org","home":"https://professional.heart.org/en/meetings/epi-lifestyle","watch":true,"note":"3/1~4 미국 보스턴"},{"id":"acc","name":"미국심장학회 (ACC)","field":"cv","nat":"intl","domain":"accscientificsession.acc.org","home":"https://accscientificsession.acc.org/","watch":true,"note":"ACC.27 with WCC 4/10~12 미국 휴스턴"},{"id":"escprev","name":"ESC Preventive Cardiology","field":"cv","nat":"intl","domain":"escardio.org","home":"https://www.escardio.org/events/congresses/esc-preventive-cardiology/","watch":true,"note":"4/15~17 포르투갈 리스본"},{"id":"apsc","name":"아시아태평양심장학회 (APSC)","field":"cv","nat":"intl","domain":"apsccongress.com","home":"https://www.apsccongress.com/","watch":true,"note":"3/26~28 일본 요코하마 — JCS 2027과 공동"},{"id":"esh","name":"유럽고혈압학회 (ESH)","field":"cv","nat":"intl","domain":"eshannualmeetings.eu","home":"https://eshannualmeetings.eu/","watch":true,"note":"제36회 6/10~13 스위스 바젤"},{"id":"apcms","name":"APCMS (심장대사증후군)","field":"met","nat":"intl","domain":"apcmscongress.com","home":"https://www.apcmscongress.com/html/","watch":true,"note":"제10회 4/23~24 서울 — 심장대사증후군학회 주관"},{"id":"jscdp","name":"일본순환기병예방학회 (JSCDP)","field":"cv","nat":"intl","domain":"jacd.info","home":"https://www.jacd.info/","watch":true,"note":"제63회 학술집회 7/10~11 일본 아오모리"},{"id":"esc","name":"유럽심장학회 (ESC)","field":"cv","nat":"intl","domain":"escardio.org","home":"https://www.escardio.org/events/congresses/esc-congress/","watch":true,"note":"8/27~30 이탈리아 밀라노"},{"id":"ahah","name":"AHA Hypertension","field":"cv","nat":"intl","domain":"professional.heart.org","home":"https://professional.heart.org/en/meetings/hypertension","watch":true,"note":"9/8~12 미국 보스턴"},{"id":"ahas","name":"AHA Scientific Sessions","field":"cv","nat":"intl","domain":"professional.heart.org","home":"https://professional.heart.org/en/meetings/scientific-sessions","watch":true,"note":"11/5~8 미국 보스턴 — 100주년"},{"id":"qicc","name":"QICC (중국 저장성)","field":"cv","nat":"intl","domain":"qiccmd.com","home":"https://www.qiccmd.com/","watch":true,"note":"2027년 공고 전 — 2026년 11/19~22 항저우"}],"ev":[{"id":"nejmai27","soc":"kosmi","title":"NEJM AI Summit 2027 Seoul","kind":"intl","start":"2027-01-19","end":"2027-01-20","place":"서울대 의대 의학도서관 우봉홀","loc":"kr","dl":[{"t":"reg","label":"사전등록 마감","d":"2026-12-28"},{"t":"reg","label":"일반등록 마감","d":"2027-01-05"}],"note":"대한의료정보학회가 주관하는 NEJM AI 창립총회. 조기 마감될 수 있습니다."},{"id":"kshf-winter","soc":"kshf","title":"2027 동계 심포지엄","start":"2027-01-30","end":"2027-01-30","place":"그랜드 워커힐 서울 B1 그랜드홀","loc":"kr","dl":[{"t":"reg","label":"사전등록 마감","d":"2027-01-24"}],"note":"09:00~17:40"},{"id":"khea27","soc":"khea","title":"2027 경제학 공동학술대회","start":"2027-02-03","end":"2027-02-04","place":"고려대학교 서울캠퍼스","loc":"kr","dl":[{"t":"paper","label":"발표논문 제출","d":"2027-01-27"}],"note":"발표신청은 2026-12-11 마감, 발표자 선정 2027-01-04."},{"id":"jea37","soc":"jea","title":"제37회 일본역학회 학술총회","start":"2027-02-03","end":"2027-02-05","place":"도쿄, 쇤바흐·사보","loc":"intl","dl":[{"t":"abs","label":"초록 마감","d":"2026-09-30"},{"t":"reg","label":"참가등록 마감","d":"2027-03-29"}],"note":"참가등록 마감(3/29)이 학술총회(2/5)보다 늦은 이유는 온디맨드 시청(2/25~5/13) 등록을 함께 받기 때문입니다. 조기 할인은 2026-11-30 종료."},{"id":"kshf-dh","soc":"kshf","title":"제6회 디지털헬스 심포지엄","start":"2027-02-13","end":"2027-02-13","place":"백범김구기념관 컨벤션홀","loc":"kr","dl":[{"t":"reg","label":"사전등록 마감","d":"2027-02-05"}],"note":""},{"id":"kiha-winter","soc":"ind","title":"2027년 동계학술대회","start":"2027-02-24","end":"2027-02-26","place":"경주 화백컨벤션센터(HICO)","loc":"kr","dl":[],"note":"초록·사전등록 마감 미게시."},{"id":"epi27","soc":"epiintl","title":"EPI|Lifestyle Scientific Sessions 2027","start":"2027-03-01","end":"2027-03-04","place":"보스턴, Westin Boston Seaport","loc":"intl","dl":[{"t":"abs","label":"초록 마감","d":"2026-10-14"},{"t":"reg","label":"Advance 등록","d":"2027-01-18"}],"note":""},{"id":"kosso-spring","soc":"kosso","title":"제65차 춘계학술대회","start":"2027-03-12","end":"2027-03-13","place":"그랜드 워커힐 서울","loc":"kr","dl":[],"note":"2026-09-17 공지로 일정 확정. 초록·사전등록은 아직 미게시."},{"id":"apsc27","soc":"apsc","title":"APSC 2027 (with JCS 2027)","start":"2027-03-26","end":"2027-03-28","place":"요코하마, PACIFICO Yokohama","loc":"intl","dl":[{"t":"abs","label":"초록 마감","d":"2026-11-15"},{"t":"reg","label":"Regular 등록","d":"2027-02-14"}],"note":"Early Bird는 홈 12/15·등록 페이지 12/31 두 표기가 있어 등록 페이지 기준."},{"id":"kscp-spring","soc":"kscp","title":"2027 춘계학술대회","start":"2027-03-27","end":"2027-03-27","place":"그랜드인터컨티넨탈 파르나스 서울","loc":"kr","dl":[],"note":"게시글 본문이 비어 있어 초록·등록 마감 확인 불가."},{"id":"sola27","soc":"lipid","title":"SoLA 2027 춘계학술대회","start":"2027-04-02","end":"2027-04-03","place":"경주 화백컨벤션센터(HICO)","loc":"kr","dl":[],"note":""},{"id":"acc27","soc":"acc","title":"ACC.27 Together With WCC","start":"2027-04-10","end":"2027-04-12","place":"휴스턴, George R. Brown Convention Center","loc":"intl","dl":[{"t":"abs","label":"초록 마감","d":"2026-10-08"},{"t":"reg","label":"Advance 등록","d":"2027-02-24"},{"t":"reg","label":"Regular 등록","d":"2027-04-12"}],"note":"세계심장연맹(WCC)과 통합 개최. 초록 마감은 정책 PDF에 10/06으로도 표기."},{"id":"escprev27","soc":"escprev","title":"ESC Preventive Cardiology 2027","start":"2027-04-15","end":"2027-04-17","place":"리스본, Centro de Congressos de Lisboa","loc":"intl","dl":[{"t":"abs","label":"초록 마감","d":"2026-11-19"},{"t":"abs","label":"Late-breaking 초록","d":"2027-01-19"},{"t":"reg","label":"Early 등록","d":"2027-02-16"}],"note":"Late-breaking 초록은 12:00 CET 마감."},{"id":"ksc-spring","soc":"heart","title":"2027 춘계심혈관통합학술대회","start":"2027-04-16","end":"2027-04-17","place":"부산 벡스코","loc":"kr","dl":[],"note":""},{"id":"apcms27","soc":"apcms","title":"제10회 APCMS 2027","kind":"intl","start":"2027-04-23","end":"2027-04-24","place":"서울 콘래드 호텔","loc":"kr","dl":[{"t":"abs","label":"초록 마감","d":"2026-12-31"},{"t":"reg","label":"Early-bird 등록","d":"2027-03-05"},{"t":"reg","label":"Standard 등록","d":"2027-04-09"}],"note":"채택 통보 2027년 1월 중순, Travel Grant 발표 1월 말."},{"id":"htn-spring","soc":"htn","title":"제65회 춘계학술대회","start":"2027-05-21","end":"2027-05-22","place":"대구 엑스코","loc":"kr","dl":[],"note":"회차 표기가 학회 65회·KSCP 일정표 66회로 달라 학회 표기 기준."},{"id":"kda-spring","soc":"diab","title":"제40차 춘계학술대회","start":"2027-05-27","end":"2027-05-29","place":"제주신화월드 랜딩 컨벤션센터","loc":"kr","dl":[],"note":""},{"id":"esh27","soc":"esh","title":"제36회 ESH 학술대회","start":"2027-06-10","end":"2027-06-13","place":"바젤, 스위스","loc":"intl","dl":[{"t":"abs","label":"일반 초록 마감","d":"2027-01-10"},{"t":"abs","label":"Late Breaker 초록","d":"2027-02-22"},{"t":"reg","label":"조기등록 마감","d":"2027-03-03"}],"note":"일반 초록은 연장 없이 1/10 마감. 조기등록은 3/3까지 결제분에 적용."},{"id":"kshf-summer","soc":"kshf","title":"2027 하계심포지엄","start":"2027-06-26","end":"2027-06-26","place":"파크하얏트 부산 2층","loc":"kr","dl":[],"note":"초록·등록 마감 미게시."},{"id":"jscdp63","soc":"jscdp","title":"제63회 일본순환기병예방학회 학술집회","start":"2027-07-10","end":"2027-07-11","place":"아오모리, 링크스테이션홀 아오모리","loc":"intl","dl":[{"t":"abs","label":"초록 마감","d":"2027-02-22"}],"note":"초록은 2027-02-22 12:00 마감. 등록 일정은 미게시."},{"id":"esc27","soc":"esc","title":"ESC Congress 2027","start":"2027-08-27","end":"2027-08-30","place":"밀라노, 이탈리아","loc":"intl","dl":[{"t":"abs","label":"초록 마감","d":"2027-03-01"},{"t":"reg","label":"Early 등록","d":"2027-05-31"}],"note":"초록은 2027-03-01 12:00 CET 마감. 하이브리드 개최."},{"id":"icomes27","soc":"kosso","title":"ICOMES 2027","kind":"intl","start":"2027-09-02","end":"2027-09-04","place":"콘래드 서울","loc":"kr","dl":[],"note":"대한비만학회 국제학술대회. 초록·등록 마감 미게시."},{"id":"aha-htn27","soc":"ahah","title":"AHA Hypertension Scientific Sessions 2027","start":"2027-09-08","end":"2027-09-12","place":"보스턴, Sheraton Boston","loc":"intl","dl":[],"note":"등록은 2027년 봄 오픈 예정. 초록·등록 마감 미게시."},{"id":"icola27","soc":"lipid","title":"ICoLA 2027 국제학술대회","kind":"intl","start":"2027-09-09","end":"2027-09-11","place":"콘래드 서울","loc":"kr","dl":[],"note":"한국지질·동맥경화학회가 여는 국제학술대회. 마감 미게시."},{"id":"ksc-fall","soc":"heart","title":"2027 추계학술대회","start":"2027-10-14","end":"2027-10-16","place":"그랜드 워커힐 서울","loc":"kr","dl":[],"note":""},{"id":"icdm27","soc":"diab","title":"17th ICDM & AASD","kind":"intl","start":"2027-10-28","end":"2027-10-30","place":"서울 코엑스","loc":"kr","dl":[],"note":"대한당뇨병학회 국제학술대회. 마감 미게시."},{"id":"htn-fall","soc":"htn","title":"제67회 추계학술대회 (Hypertension Seoul)","start":"2027-11-04","end":"2027-11-06","place":"서울 콘래드 호텔","loc":"kr","dl":[],"note":""},{"id":"aha-ss27","soc":"ahas","title":"AHA Scientific Sessions 2027","start":"2027-11-05","end":"2027-11-08","place":"보스턴, Thomas M. Menino Convention Center","loc":"intl","dl":[],"note":"100주년 행사. 초록·등록 마감은 2027년 상반기 공고 예상(미게시)."},{"id":"hfs27","soc":"kshf","title":"Heart Failure Seoul 2027","kind":"intl","start":"2027-11-18","end":"2027-11-21","place":"그랜드인터컨티넨탈 서울 파르나스 5F 그랜드볼룸","loc":"kr","dl":[],"note":"대한심부전학회 추계 국제학술대회. 마감 미게시."},{"id":"imcvp27","soc":"kscp","title":"IMCVP 2027 국제학술대회","kind":"intl","start":"2027-11-26","end":"2027-11-26","place":"그랜드인터컨티넨탈 파르나스 서울","loc":"kr","dl":[],"note":"2026년에는 2일(11/27~28 워커힐) 개최. 마감 미게시."}]};
+const FIELDS = Object.fromEntries(DATA.fields);
+const SOC = Object.create(null);
+DATA.soc.forEach(function(s){ SOC[s.id] = s; });
+const EVENTS = DATA.ev.map(function(e){ e.s = SOC[e.soc]; return e; });
+const WD = ['일','월','화','수','목','금','토'];
+
+/* ---------- dates (KST) ---------- */
+function todayStr(){
+  var p = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var o = {}; p.forEach(function(x){ o[x.type]=x.value; });
+  return o.year+'-'+o.month+'-'+o.day;
+}
+var TODAY = todayStr();
+function ms(s){ return Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10)); }
+function gap(a,b){ return Math.round((ms(a)-ms(b))/86400000); }
+function wd(s){ return WD[new Date(ms(s)).getUTCDay()]; }
+function dstr(s){ return s.slice(0,4)+'.'+s.slice(5,7)+'.'+s.slice(8,10); }
+function mdstr(s){ return (+s.slice(5,7))+'/'+(+s.slice(8,10)); }
+function range(e){
+  if(e.start===e.end) return dstr(e.start)+' ('+wd(e.start)+')';
+  var same = e.start.slice(0,4)===e.end.slice(0,4);
+  return same ? dstr(e.start)+'–'+e.end.slice(5,7)+'.'+e.end.slice(8,10)+' ('+wd(e.start)+')'
+              : dstr(e.start)+'–'+dstr(e.end)+' ('+wd(e.start)+')';
+}
+function dday(e){
+  var a = gap(e.start, TODAY), b = gap(e.end, TODAY);
+  if(a>0) return {t:'D-'+a, soon:a<=30};
+  if(b>=0) return {t:'진행 중', soon:true};
+  return {t:'종료', soon:false};
+}
+function dlState(d){ var n = gap(d, TODAY); return {n:n, past:n<0, today:n===0, near:n>=0&&n<=30}; }
+function openDL(e){ return (e.dl||[]).filter(function(d){ return d.d>=TODAY; }); }
+function nearestDL(e){
+  var best=null;
+  (e.dl||[]).forEach(function(d){ if(d.d>=TODAY && (!best || d.d<best.d)) best=d; });
+  return best;
+}
+function hasAbs(e){ return (e.dl||[]).some(function(d){ return d.t==='abs' && d.d>=TODAY; }); }
+function hasReg(e){ return (e.dl||[]).some(function(d){ return d.t==='reg' && d.d>=TODAY; }); }
+function dlLabel(t){ return t==='abs' ? '초록' : t==='reg' ? '등록' : '논문'; }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ---------- saved state ---------- */
+var store = {
+  get: function(k){ try { return localStorage.getItem(k); } catch(x){ return null; } },
+  set: function(k,v){ try { localStorage.setItem(k,v); } catch(x){} },
+  del: function(k){ try { localStorage.removeItem(k); } catch(x){} }
+};
+function isFav(id){ return store.get('star:'+id)==='1'; }
+function toggleFav(id){ if(isFav(id)) store.del('star:'+id); else store.set('star:'+id,'1'); }
+function favList(){ return EVENTS.filter(function(e){ return isFav(e.id); }); }
+function checkedKey(id,i){ return 'chk:'+id+':'+i; }
+
+/* ---------- overlap ---------- */
+function overlaps(a,b){ return ms(a.start)<=ms(b.end) && ms(b.start)<=ms(a.end); }
+function favClashes(){
+  var f = favList(), out = [];
+  for(var i=0;i<f.length;i++) for(var j=i+1;j<f.length;j++){
+    if(overlaps(f[i],f[j])) out.push([f[i],f[j]]);
+  }
+  return out;
+}
+function clashesFor(id){
+  return favClashes().filter(function(p){ return p[0].id===id || p[1].id===id; })
+    .map(function(p){ return p[0].id===id ? p[1] : p[0]; });
+}
+
+/* ---------- views ---------- */
+var state = { view:'list', q:'', loc:'', nat:'', field:'', sort:'deadline', absOnly:false, favOnly:false, cal:'' };
+var $ = function(s){ return document.querySelector(s); };
+
+function filtered(){
+  var out = EVENTS.filter(function(e){
+    if(state.loc && e.loc!==state.loc) return false;
+    if(state.nat && e.s.nat!==state.nat) return false;
+    if(state.field && e.s.field!==state.field) return false;
+    if(state.absOnly && !hasAbs(e)) return false;
+    if(state.favOnly && !isFav(e.id)) return false;
+    if(state.q){
+      var hay = [e.title,e.s.name,FIELDS[e.s.field],e.place,e.note,dstr(e.start),dstr(e.end)].join(' ').toLowerCase();
+      if(hay.indexOf(state.q)<0) return false;
+    }
+    return true;
+  });
+  out.sort(function(a,b){
+    if(state.sort==='start') return ms(a.start)-ms(b.start) || (a.title<b.title?-1:1);
+    var na = nearestDL(a), nb = nearestDL(b);
+    var ka = na ? ms(na.d) : Infinity, kb = nb ? ms(nb.d) : Infinity;
+    if(ka!==kb) return ka-kb;
+    return ms(a.start)-ms(b.start);
+  });
+  return out;
+}
+
+function dlChip(d){
+  var st = dlState(d.d);
+  var cls = st.past ? 'past' : st.near ? 'near' : 'open';
+  var tag = st.past ? '지남' : st.today ? 'D-DAY' : 'D-'+st.n;
+  return '<span class="dl '+cls+'"><b>'+dlLabel(d.t)+'</b>'+dstr(d.d)+'<i>'+tag+'</i></span>';
+}
+
+function evCard(e){
+  var dd = dday(e), near = nearestDL(e), clash = clashesFor(e.id);
+  var tags = '<span class="tag '+e.loc+'">'+(e.loc==='kr'?'국내 개최':'해외 개최')+'</span>'
+    + '<span class="tag kind">'+(e.s.nat==='kr'?'국내학회':'국제학회')+'</span>'
+    + (e.kind==='intl' ? '<span class="tag kind">국제학술대회</span>' : '')
+    + '<span class="tag f">'+esc(FIELDS[e.s.field])+'</span>';
+  var dls = (e.dl && e.dl.length) ? e.dl.map(dlChip).join('') : '<span class="dl past"><b>마감</b>미게시</span>';
+  var nearBadge = near ? '<span class="dday'+(dlState(near.d).near?' soon':'')+'">⏱ '+dlLabel(near.t)+' D-'+dlState(near.d).n+'</span>' : '';
+  return '<article class="ev'+(isFav(e.id)?' is-fav':'')+'" data-id="'+e.id+'">'
+    + '<div class="ev-top"><span class="ev-date">'+range(e)+'</span><span class="ev-badges">'+tags+'</span><span class="dday'+(dd.soon?' soon':'')+'">'+dd.t+'</span></div>'
+    + '<h3>'+esc(e.title)+'</h3>'
+    + '<div class="soc">'+esc(e.s.name)+'</div>'
+    + '<div class="meta">⌖ '+esc(e.place)+'</div>'
+    + '<div class="dls">'+dls+nearBadge+'</div>'
+    + (clash.length ? '<div><span class="warnbadge">⚠ 관심 일정 겹침 · '+clash.map(function(c){ return esc(c.title); }).join(', ')+'</span></div>' : '')
+    + '<div class="acts">'
+    +   '<button class="btn'+(isFav(e.id)?' starred':'')+'" type="button" data-star="'+e.id+'" aria-pressed="'+(isFav(e.id)?'true':'false')+'">'+(isFav(e.id)?'★ 관심':'☆ 관심')+'</button>'
+    +   '<button class="btn" type="button" data-detail="'+e.id+'">상세 보기</button>'
+    +   '<a class="btn" href="'+esc(e.s.home)+'">공식 사이트 ↗</a>'
+    + '</div></article>';
+}
+
+function renderList(){
+  var list = filtered(), html = '', lastKey = '';
+  list.forEach(function(e){
+    var key = e.start.slice(0,4)+'-'+e.start.slice(5,7);
+    if(key!==lastKey){
+      var y = e.start.slice(0,4), m = +e.start.slice(5,7);
+      var n = list.filter(function(x){ return x.start.slice(0,4)===y && +x.start.slice(5,7)===m; }).length;
+      html += '<div class="mhead"><em>'+y+'년 '+m+'월</em><span class="rule"></span><i>'+n+'건</i></div>';
+      lastKey = key;
+    }
+    html += evCard(e);
+  });
+  $('#list').innerHTML = list.length ? html : '<div class="empty">조건에 맞는 일정이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>';
+  var parts = [list.length+'건 표시'];
+  if(state.loc) parts.push(state.loc==='kr'?'국내 개최':'해외 개최');
+  if(state.nat) parts.push(state.nat==='kr'?'국내학회':'국제학회');
+  if(state.field) parts.push(FIELDS[state.field]);
+  if(state.absOnly) parts.push('초록 접수 중');
+  if(state.favOnly) parts.push('관심만');
+  parts.push(state.sort==='deadline'?'마감 임박순':'개최일순');
+  $('#countline').textContent = parts.join(' · ');
+}
+
+function renderStats(){
+  var abs = EVENTS.filter(hasAbs).length, reg = EVENTS.filter(hasReg).length;
+  var soon = 0;
+  EVENTS.forEach(function(e){ (e.dl||[]).forEach(function(d){ var n=gap(d.d,TODAY); if(n>=0&&n<=30) soon++; }); });
+  var fav = favList().length;
+  $('#stats').innerHTML =
+    '<div class="stat"><span>전체 학술대회</span><b>'+EVENTS.length+'</b><small>정식 학술대회 기준</small></div>'
+  + '<div class="stat"><span>초록 접수 중</span><b>'+abs+'</b><small>제출 가능한 일정</small></div>'
+  + '<div class="stat"><span>등록 접수 중</span><b>'+reg+'</b><small>사전등록 가능</small></div>'
+  + '<div class="stat hot"><span>30일 이내 마감</span><b>'+soon+'</b><small>초록·등록 합계</small></div>'
+  + '<div class="stat"><span>관심 일정</span><b>'+fav+'</b><small>내가 저장한 학회</small></div>';
+}
+
+function renderWarn(){
+  var cl = favClashes(), bar = $('#warnbar');
+  if(!cl.length){ bar.hidden = true; bar.innerHTML=''; return; }
+  bar.hidden = false;
+  bar.innerHTML = '<div><b>⚠ 관심 일정 중 '+cl.length+'쌍이 날짜가 겹칩니다.</b> 등록·발표 일정을 겹치지 않게 조정하세요.'
+    + '<ul>' + cl.map(function(p){
+        return '<li>'+mdstr(p[0].start)+'–'+mdstr(p[0].end)+' '+esc(p[0].s.name)+' ↔ '+mdstr(p[1].start)+'–'+mdstr(p[1].end)+' '+esc(p[1].s.name)+'</li>';
+      }).join('') + '</ul></div>';
+}
+
+function renderSide(){
+  var next = EVENTS.filter(function(e){ return gap(e.end,TODAY)>=0; }).sort(function(a,b){ return ms(a.start)-ms(b.start); })[0];
+  $('#nextcard').innerHTML = next
+    ? '<h2>가장 가까운 학술대회</h2><div class="nextbig"><div class="k">'+esc(next.s.name)+'</div><b>'+dday(next).t+'</b><p>'+esc(next.title)+'</p><p>'+range(next)+'</p></div>'
+    : '<h2>가장 가까운 학술대회</h2><p class="hint">예정된 일정이 없습니다.</p>';
+  var ups = [];
+  EVENTS.forEach(function(e){ (e.dl||[]).forEach(function(d){ if(d.d>=TODAY) ups.push({d:d.d, e:e, dl:d}); }); });
+  ups.sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
+  var top = ups.slice(0,5);
+  $('#nextcard').innerHTML += '<h2 style="margin-top:14px">다음 마감</h2>'
+    + (top.length ? top.map(function(u){
+        var st = dlState(u.d);
+        return '<div class="dlrow"><span class="when">'+dstr(u.d)+'</span><span class="what">'+esc(u.e.s.name)+' · '+dlLabel(u.dl.t)+'</span><span class="d">'+(st.today?'D-DAY':'D-'+st.n)+'</span></div>';
+      }).join('') : '<p class="hint">남은 마감이 없습니다.</p>');
+
+  var f = favList(), cl = favClashes();
+  $('#favcard').innerHTML = '<h2>내 관심 일정</h2>'
+    + (f.length ? f.map(function(e){
+        return '<div class="dlrow"><span class="when">'+mdstr(e.start)+'</span><span class="what">'+esc(e.title)+'</span></div>';
+      }).join('') : '<p class="hint">카드의 <b>☆ 관심</b>을 누르면 여기에 모입니다. 날짜가 겹치면 알려드릴게요.</p>')
+    + (cl.length ? '<p class="hint" style="color:var(--clay);font-weight:700;margin:8px 0 0">⚠ 겹치는 일정 '+cl.length+'쌍</p>' : '');
+}
+
+/* ---------- calendar ---------- */
+function monthKey(s){ return s.slice(0,7); }
+function monthRange(){
+  var keys = {};
+  EVENTS.forEach(function(e){
+    var a = monthKey(e.start), b = monthKey(e.end);
+    keys[a]=1; keys[b]=1;
+  });
+  var all = Object.keys(keys).sort();
+  return [all[0], all[all.length-1]];
+}
+function shiftMonth(k, n){
+  var y = +k.slice(0,4), m = +k.slice(5,7) + n;
+  while(m<1){ m+=12; y--; } while(m>12){ m-=12; y++; }
+  return y+'-'+String(m).padStart(2,'0');
+}
+function initCal(){
+  var r = monthRange(), cur = TODAY.slice(0,7);
+  if(cur < r[0]) state.cal = r[0];
+  else if(cur > r[1]) state.cal = r[1];
+  else state.cal = cur;
+}
+function renderCal(){
+  var k = state.cal, y = +k.slice(0,4), m = +k.slice(5,7);
+  $('#calmonth').textContent = y+'년 '+m+'월';
+  var r = monthRange();
+  $('#calprev').disabled = shiftMonth(k,-1) < r[0];
+  $('#calnext').disabled = shiftMonth(k,1) > r[1];
+  var first = new Date(Date.UTC(y, m-1, 1)).getUTCDay();
+  var days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  var html = WD.map(function(w,i){ return '<div class="wd'+(i===0?' sun':'')+'">'+w+'</div>'; }).join('');
+  for(var i=0;i<first;i++) html += '<div class="cell blank"></div>';
+  for(var d=1; d<=days; d++){
+    var ds = y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    var evs = EVENTS.filter(function(e){ return e.start<=ds && e.end>=ds; })
+                   .sort(function(a,b){ return ms(a.start)-ms(b.start); });
+    var isToday = ds===TODAY;
+    var chips = evs.map(function(e){
+      var lead = e.start===ds;
+      return '<span class="chip '+e.s.field+'" data-ev="'+e.id+'" title="'+esc(e.title)+'">'+(lead?esc(e.title):'· '+esc(e.title))+'</span>';
+    }).join('');
+    var dots = evs.map(function(e){ return '<i class="'+e.s.field+'" data-ev="'+e.id+'"></i>'; }).join('');
+    html += '<div class="cell'+(evs.length?' has':'')+(isToday?' today':'')+'" data-day="'+ds+'"'+(evs.length?' role="button" tabindex="0"':'')+'>'
+      + '<span class="dnum">'+d+(isToday?'<em>오늘</em>':'')+'</span>'
+      + (evs.length ? '<div class="chips">'+chips+'</div><div class="dots">'+dots+'</div>' : '')
+      + '</div>';
+  }
+  $('#cal').innerHTML = html;
+  $('#callegend').innerHTML = DATA.fields.map(function(f){ return '<span><i class="'+f[0]+'"></i>'+f[1]+'</span>'; }).join('');
+}
+
+/* ---------- societies ---------- */
+var socFilter = 'all';
+function renderSoc(){
+  var all = DATA.soc, withEv = all.filter(function(s){ return EVENTS.some(function(e){ return e.soc===s.id; }); });
+  $('#socsub').textContent = '대상 '+all.length+'곳 · 2027년 일정 등록 '+withEv.length+'곳 · 공고 전 '+(all.length-withEv.length)+'곳';
+  var opts = [['all','전체 '+all.length],['kr','국내학회'],['intl','국제학회'],['open','일정 등록'],['pending','2027 공고 전']];
+  $('#soctools').innerHTML = opts.map(function(o){
+    return '<button class="toggle" type="button" data-sf="'+o[0]+'" aria-pressed="'+(socFilter===o[0])+'">'+o[1]+'</button>';
+  }).join('');
+  var list = all.filter(function(s){
+    var has = EVENTS.some(function(e){ return e.soc===s.id; });
+    if(socFilter==='kr') return s.nat==='kr';
+    if(socFilter==='intl') return s.nat==='intl';
+    if(socFilter==='open') return has;
+    if(socFilter==='pending') return !has;
+    return true;
+  });
+  list.sort(function(a,b){
+    var ha = EVENTS.some(function(e){ return e.soc===a.id; }), hb = EVENTS.some(function(e){ return e.soc===b.id; });
+    if(ha!==hb) return ha?-1:1;
+    if(a.nat!==b.nat) return a.nat==='kr'?-1:1;
+    return a.name<b.name?-1:1;
+  });
+  $('#socgrid').innerHTML = list.map(function(s){
+    var mine = EVENTS.filter(function(e){ return e.soc===s.id; }).sort(function(a,b){ return ms(a.start)-ms(b.start); });
+    var next = mine.filter(function(e){ return gap(e.end,TODAY)>=0; })[0] || mine[0];
+    return '<article class="soccard">'
+      + '<div class="row"><span class="tag '+(s.nat==='kr'?'kr':'intl')+'">'+(s.nat==='kr'?'국내학회':'국제학회')+'</span><span class="tag f">'+esc(FIELDS[s.field])+'</span></div>'
+      + '<h3>'+esc(s.name)+'</h3>'
+      + '<a class="dom" href="'+esc(s.home)+'">'+esc(s.domain)+' ↗</a>'
+      + '<p>'+esc(s.note)+'</p>'
+      + (next ? '<p><b>다음 일정</b> '+range(next)+' · '+esc(next.title)+'</p>' : '')
+      + '<div class="foot">'
+      + (mine.length ? '<span class="tag f">일정 '+mine.length+'건</span>' : '<span class="tag f pending">2027 공고 전</span>')
+      + (s.watch ? '<span class="watch">자동 확인</span>' : '')
+      + '<a class="btn" href="'+esc(s.home)+'">공식 사이트 ↗</a>'
+      + '</div></article>';
+  }).join('');
+}
+
+/* ---------- modal ---------- */
+var lastFocus = null;
+function openModal(title, body, ev){
+  lastFocus = document.activeElement;
+  $('#modaltitle').textContent = title;
+  $('#modalbody').innerHTML = body;
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#modalx').focus();
+  if(ev) bindChecklist(ev);
+}
+function closeModal(){
+  $('#modal').hidden = true;
+  document.body.style.overflow = '';
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+var CHK = ['초록 초안 작성','초록 제출','사전등록 완료','항공·숙소 예약','발표자료 준비'];
+function chkHTML(e){
+  return '<h2 style="font-size:12.5px;color:var(--ink-2);margin:12px 0 4px">준비 체크리스트</h2><div class="chk" data-chk="'+e.id+'">'
+    + CHK.map(function(c,i){
+        var on = store.get(checkedKey(e.id,i))==='1';
+        return '<label class="'+(on?'on':'')+'"><input type="checkbox" data-ci="'+i+'"'+(on?' checked':'')+'><span>'+c+'</span></label>';
+      }).join('') + '</div>';
+}
+function bindChecklist(e){
+  var box = $('#modalbody [data-chk="'+e.id+'"]');
+  if(!box) return;
+  box.addEventListener('change', function(ev){
+    var inp = ev.target;
+    if(!inp || inp.type!=='checkbox') return;
+    var i = inp.getAttribute('data-ci');
+    if(inp.checked) store.set(checkedKey(e.id,i),'1'); else store.del(checkedKey(e.id,i));
+    inp.closest('label').classList.toggle('on', inp.checked);
+  });
+}
+function openEvent(id){
+  var e = EVENTS.filter(function(x){ return x.id===id; })[0];
+  if(!e) return;
+  var dd = dday(e), near = nearestDL(e), clash = clashesFor(e.id);
+  var body = '<div class="ev-top" style="margin-bottom:10px">'
+    + '<span class="ev-date">'+range(e)+'</span>'
+    + '<span class="ev-badges"><span class="tag '+e.loc+'">'+(e.loc==='kr'?'국내 개최':'해외 개최')+'</span>'
+    + '<span class="tag kind">'+(e.s.nat==='kr'?'국내학회':'국제학회')+'</span>'
+    + (e.kind==='intl'?'<span class="tag kind">국제학술대회</span>':'')
+    + '<span class="tag f">'+esc(FIELDS[e.s.field])+'</span></span>'
+    + '<span class="dday'+(dd.soon?' soon':'')+'">'+dd.t+'</span></div>'
+    + '<dl class="kv"><dt>학회</dt><dd>'+esc(e.s.name)+'</dd><dt>기간</dt><dd>'+range(e)+'</dd><dt>장소</dt><dd>'+esc(e.place)+'</dd><dt>바로가기</dt><dd><a class="dom" href="'+esc(e.s.home)+'">'+esc(e.s.domain)+' ↗</a></dd></dl>'
+    + '<h2 style="font-size:12.5px;color:var(--ink-2);margin:0 0 6px">일정 · 마감</h2>'
+    + '<ul class="dl-list"><li><b>개최</b><span class="dt">'+range(e)+'</span></li>'
+    + ((e.dl&&e.dl.length) ? e.dl.map(function(d){
+        var st = dlState(d.d);
+        return '<li class="'+(st.past?'past':'')+'"><b>'+dlLabel(d.t)+'</b><span class="dt">'+esc(d.label)+' '+dstr(d.d)+'</span><span class="dd">'+(st.past?'지남':st.today?'D-DAY':'D-'+st.n)+'</span></li>';
+      }).join('') : '<li class="past"><b>마감</b><span class="dt">아직 미게시</span><span class="dd">—</span></li>')
+    + '</ul>'
+    + (e.note ? '<div class="note">'+esc(e.note)+'</div>' : '')
+    + (clash.length ? '<div class="note" style="border-left-color:var(--clay-line);color:var(--clay)">⚠ 관심 일정과 겹칩니다 — '+clash.map(function(c){ return esc(c.title)+' ('+mdstr(c.start)+'–'+mdstr(c.end)+')'; }).join(', ')+'</div>' : '')
+    + chkHTML(e)
+    + '<div class="sheet-acts">'
+    + '<button class="btn'+(isFav(e.id)?' starred':'')+'" type="button" data-star="'+e.id+'">'+(isFav(e.id)?'★ 관심 해제':'☆ 관심 등록')+'</button>'
+    + '<button class="btn primary" type="button" data-ics="'+e.id+'">↓ .ics 저장</button>'
+    + '<a class="btn" href="'+esc(e.s.home)+'">공식 사이트 ↗</a>'
+    + '</div>';
+  openModal(e.title, body, e);
+}
+function openDay(ds){
+  var evs = EVENTS.filter(function(e){ return e.start<=ds && e.end>=ds; });
+  var body = evs.length ? evs.map(function(e){
+      return '<button class="dayrow" type="button" data-detail="'+e.id+'">'
+        + '<span class="t">'+mdstr(e.start)+'</span>'
+        + '<span><span class="n">'+esc(e.title)+'</span><br><span class="s">'+esc(e.s.name)+' · '+esc(e.place)+'</span></span></button>';
+    }).join('') : '<p class="note">이 날짜에는 등록된 학술대회가 없습니다.</p>';
+  openModal((+ds.slice(5,7))+'월 '+(+ds.slice(8,10))+'일 ('+wd(ds)+')', body, null);
+}
+
+/* ---------- ics ---------- */
+function pad(s){ return String(s).padStart(2,'0'); }
+function icsDate(s){ return s.replace(/-/g,''); }
+function icsEsc(s){ return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,'); }
+function fold(line){
+  var out='', len=0, enc=new TextEncoder();
+  for (var i=0;i<line.length;i++){
+    var ch = line[i], n = enc.encode(ch).length;
+    if(len+n>75){ out += '\r\n '; len=1; }
+    out += ch; len += n;
+  }
+  return out;
+}
+function makeICS(list){
+  var stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  var L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Health Conference Calendar//2027//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  list.forEach(function(e){
+    var endPlus = new Date(ms(e.end)+86400000).toISOString().slice(0,10);
+    var desc = '학회: '+e.s.name+'\n장소: '+e.place
+      + (e.dl && e.dl.length ? '\n' + e.dl.map(function(d){ return d.label+': '+dstr(d.d); }).join('\n') : '')
+      + (e.note ? '\n'+e.note : '') + '\n'+e.s.home;
+    L.push('BEGIN:VEVENT','UID:'+e.id+'@academic-calendar','DTSTAMP:'+stamp,
+      'DTSTART;VALUE=DATE:'+icsDate(e.start),'DTEND;VALUE=DATE:'+icsDate(endPlus),
+      'SUMMARY:'+icsEsc(e.s.name+' · '+e.title),'LOCATION:'+icsEsc(e.place),'DESCRIPTION:'+icsEsc(desc),'URL:'+e.s.home,'END:VEVENT');
+    (e.dl||[]).forEach(function(d,i){
+      if(d.d < TODAY) return;
+      L.push('BEGIN:VEVENT','UID:'+e.id+'-dl'+i+'@academic-calendar','DTSTAMP:'+stamp,
+        'DTSTART;VALUE=DATE:'+icsDate(d.d),'DTEND;VALUE=DATE:'+icsDate(new Date(ms(d.d)+86400000).toISOString().slice(0,10)),
+        'SUMMARY:'+icsEsc('['+dlLabel(d.t)+' 마감] '+e.s.name+' '+e.title),
+        'DESCRIPTION:'+icsEsc(d.label+' '+dstr(d.d)+'\n'+e.s.home),'URL:'+e.s.home,'END:VEVENT');
+    });
+  });
+  L.push('END:VCALENDAR');
+  return L.map(fold).join('\r\n')+'\r\n';
+}
+function download(text, name){
+  var blob = new Blob([text], {type:'text/calendar;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name; a.style.display='none';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+}
+
+/* ---------- events ---------- */
+function setView(v){
+  state.view = v;
+  document.querySelectorAll('[data-view]').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-view')===v); });
+  $('#v-list').hidden = v!=='list';
+  $('#v-cal').hidden = v!=='cal';
+  $('#v-soc').hidden = v!=='soc';
+  if(v==='list') renderList();
+  if(v==='cal') renderCal();
+  if(v==='soc') renderSoc();
+}
+
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  var view = t.closest('[data-view]');
+  if(view){ setView(view.getAttribute('data-view')); return; }
+  var sf = t.closest('[data-sf]');
+  if(sf){ socFilter = sf.getAttribute('data-sf'); renderSoc(); return; }
+  var star = t.closest('[data-star]');
+  if(star){ toggleFav(star.getAttribute('data-star')); refresh(); if(!$('#modal').hidden){ openEvent(star.getAttribute('data-star')); } return; }
+  var det = t.closest('[data-detail]');
+  if(det){ openEvent(det.getAttribute('data-detail')); return; }
+  var chip = t.closest('[data-ev]');
+  if(chip && state.view==='cal'){ ev.stopPropagation(); openEvent(chip.getAttribute('data-ev')); return; }
+  var ics = t.closest('[data-ics]');
+  if(ics){ var one = EVENTS.filter(function(e){ return e.id===ics.getAttribute('data-ics'); }); download(makeICS(one), ics.getAttribute('data-ics')+'-2027.ics'); return; }
+  var cell = t.closest('[data-day]');
+  if(cell && cell.classList.contains('has')){ openDay(cell.getAttribute('data-day')); return; }
+  if(t.id==='modal' || t.id==='modalx'){ closeModal(); return; }
+  if(t.id==='calprev'){ state.cal = shiftMonth(state.cal,-1); renderCal(); return; }
+  if(t.id==='calnext'){ state.cal = shiftMonth(state.cal,1); renderCal(); return; }
+  if(t.id==='caltoday'){ initCal(); renderCal(); return; }
+  if(t.id==='absonly'){ state.absOnly = !state.absOnly; t.setAttribute('aria-pressed', state.absOnly); renderList(); return; }
+  if(t.id==='favonly'){ state.favOnly = !state.favOnly; t.setAttribute('aria-pressed', state.favOnly); renderList(); return; }
+});
+
+document.addEventListener('keydown', function(ev){
+  if(ev.key==='Escape' && !$('#modal').hidden){ closeModal(); return; }
+  var cell = ev.target.closest && ev.target.closest('[data-day]');
+  if(cell && (ev.key==='Enter'||ev.key===' ') && cell.classList.contains('has')){ ev.preventDefault(); openDay(cell.getAttribute('data-day')); }
+});
+
+$('#q').addEventListener('input', function(){ state.q = this.value.trim().toLowerCase(); renderList(); });
+$('#loc').addEventListener('change', function(){ state.loc = this.value; renderList(); });
+$('#nat').addEventListener('change', function(){ state.nat = this.value; renderList(); });
+$('#field').addEventListener('change', function(){ state.field = this.value; renderList(); });
+$('#sort').addEventListener('change', function(){ state.sort = this.value; renderList(); });
+
+function refresh(){ renderStats(); renderWarn(); renderSide(); renderList(); }
+
+$('#field').innerHTML = '<option value="">분야 전체</option>' + DATA.fields.map(function(f){ return '<option value="'+f[0]+'">'+f[1]+'</option>'; }).join('');
+$('#todaychip').textContent = '오늘 '+dstr(TODAY)+' ('+wd(TODAY)+') KST';
+initCal();
+refresh();
+renderCal();
+renderSoc();
+</script>
 </body>
 </html>
