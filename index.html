@@ -246,6 +246,7 @@ select{padding:9px 8px;border:1px solid var(--line-strong);border-radius:9px;bac
           <select id="sort" aria-label="정렬"><option value="deadline">마감 임박순</option><option value="start">개최일순</option></select>
           <button class="toggle" id="absonly" type="button" aria-pressed="false">초록 접수 중</button>
           <button class="toggle" id="favonly" type="button" aria-pressed="false">★ 관심만</button>
+          <button class="toggle" id="export" type="button">↓ .ics</button>
         </div>
         <div class="countline" id="countline"></div>
         <div id="list"></div>
@@ -421,16 +422,28 @@ function evCard(e){
 }
 
 function renderList(){
-  var list = filtered(), html = '', lastKey = '';
-  list.forEach(function(e){
-    var key = e.start.slice(0,4)+'-'+e.start.slice(5,7);
-    if(key!==lastKey){
-      var y = e.start.slice(0,4), m = +e.start.slice(5,7);
-      var n = list.filter(function(x){ return x.start.slice(0,4)===y && +x.start.slice(5,7)===m; }).length;
-      html += '<div class="mhead"><em>'+y+'년 '+m+'월</em><span class="rule"></span><i>'+n+'건</i></div>';
-      lastKey = key;
-    }
-    html += evCard(e);
+  var list = filtered(), html = '', groups = [];
+  if(state.sort==='start'){
+    var byKey = {};
+    list.forEach(function(e){
+      var k = e.start.slice(0,4)+'-'+e.start.slice(5,7);
+      (byKey[k] = byKey[k] || []).push(e);
+    });
+    Object.keys(byKey).sort().forEach(function(k){
+      groups.push({label: k.slice(0,4)+'년 '+(+k.slice(5,7))+'월', items: byKey[k]});
+    });
+  } else {
+    var soon = [], later = [];
+    list.forEach(function(e){
+      var n = nearestDL(e);
+      if(n && dlState(n.d).near) soon.push(e); else later.push(e);
+    });
+    if(soon.length) groups.push({label:'⏳ 30일 이내 마감', items:soon});
+    if(later.length) groups.push({label:'그 밖의 일정', items:later});
+  }
+  groups.forEach(function(g){
+    html += '<div class="mhead"><em>'+g.label+'</em><span class="rule"></span><i>'+g.items.length+'건</i></div>';
+    html += g.items.map(evCard).join('');
   });
   $('#list').innerHTML = list.length ? html : '<div class="empty">조건에 맞는 일정이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>';
   var parts = [list.length+'건 표시'];
@@ -712,6 +725,7 @@ function setView(v){
 
 document.addEventListener('click', function(ev){
   var t = ev.target;
+  if(!t || !t.closest) return;
   var view = t.closest('[data-view]');
   if(view){ setView(view.getAttribute('data-view')); return; }
   var sf = t.closest('[data-sf]');
@@ -732,6 +746,7 @@ document.addEventListener('click', function(ev){
   if(t.id==='caltoday'){ initCal(); renderCal(); return; }
   if(t.id==='absonly'){ state.absOnly = !state.absOnly; t.setAttribute('aria-pressed', state.absOnly); renderList(); return; }
   if(t.id==='favonly'){ state.favOnly = !state.favOnly; t.setAttribute('aria-pressed', state.favOnly); renderList(); return; }
+  if(t.id==='export'){ var list = filtered(); if(list.length) download(makeICS(list), 'health-conferences-2027.ics'); return; }
 });
 
 document.addEventListener('keydown', function(ev){
