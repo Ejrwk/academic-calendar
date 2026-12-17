@@ -517,7 +517,7 @@ function renderCal(){
     var extra = evs.length>3 ? '<span class="morex">+'+(evs.length-3)+'</span>' : '';
     var mark = dls.length ? '<span class="dlmark" title="'+esc(dls.map(function(x){ return x.dl.label+' · '+x.e.s.name; }).join(' / '))+'"><i></i>'+(dls.length>1?dls.length:'')+'</span>' : '';
     var hasAny = !!(evs.length || dls.length);
-    html += '<div class="cell'+(hasAny?' has':'')+(isToday?' today':'')+(isSel?' sel':'')+(dow===0?' sun':'')+'" data-day="'+ds+'"'
+    html += '<div class="cell'+(hasAny?' has':'')+(isToday?' today':'')+(isSel?' sel':'')+(dow===0?' sun':'')+'" data-day="'+ds+'" data-evcount="'+evs.length+'"'
       + (hasAny?' role="button" tabindex="0"':'')
       + ' aria-label="'+m+'월 '+d+'일 '+WD[dow]+(evs.length?' 일정 '+evs.length+'개':'')+(dls.length?' 마감 '+dls.length+'건':'')+'">'
       + '<span class="dnum"><b>'+d+'</b>'+(isToday?'<em>오늘</em>':'')+mark+'</span>'
@@ -659,6 +659,13 @@ function openDay(ds){
   renderCal();
   renderSide();
   focusSide();
+}
+function openCell(cell){
+  var ds = cell.getAttribute('data-day');
+  var n = +cell.getAttribute('data-evcount') || 0;
+  var chip = cell.querySelector('[data-ev]');
+  if(n===1 && chip){ openEvent(chip.getAttribute('data-ev'), ds); return; }
+  openDay(ds);
 }
 
 /* ---------- count line ---------- */
@@ -848,7 +855,7 @@ document.addEventListener('click', function(ev){
   var det = t.closest('[data-detail]');
   if(det){ ev.preventDefault(); openEvent(det.getAttribute('data-detail'), null); return; }
   var cell2 = t.closest('[data-day]');
-  if(cell2 && cell2.classList.contains('has')){ openDay(cell2.getAttribute('data-day')); renderCal(); return; }
+  if(cell2 && cell2.classList.contains('has')){ openCell(cell2); return; }
   var locBtn = t.closest('[data-loc]');
   if(locBtn){
     state.loc = locBtn.getAttribute('data-loc');
@@ -897,7 +904,7 @@ document.addEventListener('keydown', function(ev){
   var row = t.closest('[data-detail]');
   if(row && row.classList.contains('row')){ ev.preventDefault(); openEvent(row.getAttribute('data-detail'), null); return; }
   var cell2 = t.closest('[data-day]');
-  if(cell2 && cell2.classList.contains('has')){ ev.preventDefault(); openDay(cell2.getAttribute('data-day')); renderCal(); }
+  if(cell2 && cell2.classList.contains('has')){ ev.preventDefault(); openCell(cell2); }
 });
 
 document.addEventListener('change', function(ev){
